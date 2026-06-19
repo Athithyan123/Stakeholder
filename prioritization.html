@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>MoSCoW Prioritization – TBA StakeholderMS</title>
+<link rel="stylesheet" href="styles/main.css"/>
+</head>
+<body>
+<button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+<div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150;backdrop-filter:blur(2px);"></div>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="logo-mark">📊</div><div class="logo-text-group"><div class="logo-name">TBA · StakeholderMS</div><div class="logo-sub">Business Analyst Suite</div></div></div>
+    <nav>
+      <div class="sidebar-section">Overview</div>
+      <div class="nav-item" data-href="index.html"><span class="ni-icon">🏠</span><span>Home</span></div>
+      <div class="nav-item" data-href="dashboard.html"><span class="ni-icon">📊</span><span>Dashboard</span></div>
+      <div class="sidebar-section">Stakeholders</div>
+      <div class="nav-item" data-href="stakeholders.html"><span class="ni-icon">👥</span><span>Stakeholder Management</span></div>
+      <div class="nav-item" data-href="matrix.html"><span class="ni-icon">📈</span><span>Power-Interest Matrix</span></div>
+      <div class="sidebar-section">Project</div>
+      <div class="nav-item" data-href="lifecycle.html"><span class="ni-icon">🔄</span><span>Project Lifecycle</span></div>
+      <div class="nav-item" data-href="requirements.html"><span class="ni-icon">📋</span><span>Requirements</span></div>
+      <div class="nav-item" data-href="prioritization.html"><span class="ni-icon">⚖️</span><span>MoSCoW Prioritization</span></div>
+      <div class="sidebar-section">Analysis</div>
+      <div class="nav-item" data-href="sql-validation.html"><span class="ni-icon">🧪</span><span>SQL Validation</span></div>
+      <div class="nav-item" data-href="agile.html"><span class="ni-icon">🏃</span><span>Agile &amp; Scrum</span></div>
+      <div class="nav-item" data-href="user-stories.html"><span class="ni-icon">📝</span><span>User Stories</span></div>
+      <div class="sidebar-section">Management</div>
+      <div class="nav-item" data-href="change-management.html"><span class="ni-icon">⚠️</span><span>Change Management</span></div>
+      <div class="nav-item" data-href="reports.html"><span class="ni-icon">📑</span><span>Reports</span></div>
+      <div class="nav-item" data-href="documentation.html"><span class="ni-icon">📁</span><span>Documentation</span></div>
+    </nav>
+    <div class="sidebar-footer">© 2026 TBA StakeholderMS</div>
+  </aside>
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title">MoSCoW Prioritization</div>
+        <div class="topbar-divider"></div>
+        <nav class="topbar-breadcrumb"><a href="index.html">Home</a><span>/</span><a href="requirements.html">Requirements</a><span>/</span><span>MoSCoW</span></nav>
+      </div>
+      <div class="topbar-actions"><a href="requirements.html" class="topbar-btn">+ Add Requirement</a><div class="avatar-btn">BA</div></div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div class="ph-left">
+          <div class="ph-badge">⚖️ Prioritization</div>
+          <h1>MoSCoW Prioritization</h1>
+          <p>Classify requirements by business importance using the MoSCoW framework. Items are auto-populated from your Requirements Register.</p>
+        </div>
+        <a href="requirements.html" class="btn btn-secondary btn-sm">📋 Requirements Register →</a>
+      </div>
+
+      <div class="alert alert-info fd" style="margin-bottom:24px;">
+        <span class="alert-icon">ℹ️</span>
+        <span>Requirements below are pulled automatically from your <a href="requirements.html" style="color:var(--blue-lt);text-decoration:underline;font-weight:600;">Requirements Register</a>. Add or change requirements there to update this view.</span>
+      </div>
+
+      <div class="moscow-grid fd">
+        <div class="moscow-card mc-must">
+          <div class="m-initial">M</div>
+          <div class="m-label">Must Have</div>
+          <div class="m-title">Non-Negotiable</div>
+          <div class="m-desc">These requirements are critical. The project fails without them — legal, safety, or core business needs.</div>
+          <div class="m-items" id="moscow-must"></div>
+        </div>
+        <div class="moscow-card mc-should">
+          <div class="m-initial">S</div>
+          <div class="m-label">Should Have</div>
+          <div class="m-title">High Importance</div>
+          <div class="m-desc">Important but not vital. Will cause pain if omitted but the project can still deliver value.</div>
+          <div class="m-items" id="moscow-should"></div>
+        </div>
+        <div class="moscow-card mc-could">
+          <div class="m-initial">C</div>
+          <div class="m-label">Could Have</div>
+          <div class="m-title">Nice to Have</div>
+          <div class="m-desc">Desirable enhancements. Include if time and budget allow — first to drop when constrained.</div>
+          <div class="m-items" id="moscow-could"></div>
+        </div>
+        <div class="moscow-card mc-wont">
+          <div class="m-initial">W</div>
+          <div class="m-label">Won't Have</div>
+          <div class="m-title">Out of Scope</div>
+          <div class="m-desc">Explicitly agreed out of scope for this iteration. Prevents scope creep. May revisit next release.</div>
+          <div class="m-items" id="moscow-wont"></div>
+        </div>
+      </div>
+
+      <!-- GUIDELINES -->
+      <div class="section-hd" style="margin-bottom:6px;"><div class="section-title"><div class="section-icon">📖</div>MoSCoW Framework Guide</div></div>
+      <p class="section-sub">How to classify requirements correctly to avoid scope creep and ensure delivery</p>
+      <div class="grid-2">
+        <div class="card fd">
+          <div class="card-title" style="color:var(--red);">🔴 Must Have — Rules</div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--t2);margin-top:8px;">
+            <div>• Must be achieved for the solution to be viable</div>
+            <div>• Legal or regulatory obligation</div>
+            <div>• Safety-critical functionality</div>
+            <div>• Core business process that cannot be bypassed</div>
+            <div>• If not delivered, project has failed</div>
+          </div>
+        </div>
+        <div class="card fd">
+          <div class="card-title" style="color:var(--yellow);">🟡 Should Have — Rules</div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--t2);margin-top:8px;">
+            <div>• Important to stakeholders but not critical path</div>
+            <div>• Can be achieved by workaround if not included</div>
+            <div>• Expected in the final solution</div>
+            <div>• High impact if omitted but project still viable</div>
+            <div>• Include if time and budget allow</div>
+          </div>
+        </div>
+        <div class="card fd">
+          <div class="card-title" style="color:var(--green);">🟢 Could Have — Rules</div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--t2);margin-top:8px;">
+            <div>• Nice to have enhancements or UX improvements</div>
+            <div>• Small impact if excluded from scope</div>
+            <div>• First to drop when time or budget is tight</div>
+            <div>• Often referred to as "wish list" items</div>
+            <div>• Typically bundled into future sprints</div>
+          </div>
+        </div>
+        <div class="card fd">
+          <div class="card-title" style="color:var(--t3);">⚫ Won't Have — Rules</div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--t2);margin-top:8px;">
+            <div>• Explicitly agreed out of scope now</div>
+            <div>• May be reconsidered in future releases</div>
+            <div>• Documents agreement to prevent future disputes</div>
+            <div>• Prevents scope creep during delivery</div>
+            <div>• Must be documented for stakeholder transparency</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+<script>
+function renderMoscow(){
+  const reqs=RQ.get();
+  const map={'Must Have':'moscow-must','Should Have':'moscow-should','Could Have':'moscow-could',"Won't Have":'moscow-wont'};
+  Object.values(map).forEach(id=>{document.getElementById(id).innerHTML='';});
+  reqs.forEach(r=>{
+    const id=map[r.priority];if(!id)return;
+    const tBadge={Business:'b-blue',Functional:'b-green','Non-Functional':'b-yellow',Technical:'b-purple'};
+    const el=document.createElement('div');el.className='m-item';
+    el.innerHTML=`<div class="m-item-dot"></div><span style="flex:1">${r.title}</span><span class="badge ${tBadge[r.type]||'b-blue'}" style="font-size:10px;">${r.type}</span>`;
+    document.getElementById(id).appendChild(el);
+  });
+  Object.entries(map).forEach(([,id])=>{
+    const el=document.getElementById(id);
+    if(!el.children.length)el.innerHTML='<div class="m-item" style="color:var(--t3);font-style:italic;"><div class="m-item-dot"></div>No items yet — add from Requirements Register</div>';
+  });
+}
+renderMoscow();
+</script>
+</body>
+</html>

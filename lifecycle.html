@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Project Lifecycle – TBA StakeholderMS</title>
+<link rel="stylesheet" href="styles/main.css"/>
+</head>
+<body>
+<button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+<div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150;backdrop-filter:blur(2px);"></div>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="logo-mark">📊</div><div class="logo-text-group"><div class="logo-name">TBA · StakeholderMS</div><div class="logo-sub">Business Analyst Suite</div></div></div>
+    <nav>
+      <div class="sidebar-section">Overview</div>
+      <div class="nav-item" data-href="index.html"><span class="ni-icon">🏠</span><span>Home</span></div>
+      <div class="nav-item" data-href="dashboard.html"><span class="ni-icon">📊</span><span>Dashboard</span></div>
+      <div class="sidebar-section">Stakeholders</div>
+      <div class="nav-item" data-href="stakeholders.html"><span class="ni-icon">👥</span><span>Stakeholder Management</span></div>
+      <div class="nav-item" data-href="matrix.html"><span class="ni-icon">📈</span><span>Power-Interest Matrix</span></div>
+      <div class="sidebar-section">Project</div>
+      <div class="nav-item" data-href="lifecycle.html"><span class="ni-icon">🔄</span><span>Project Lifecycle</span></div>
+      <div class="nav-item" data-href="requirements.html"><span class="ni-icon">📋</span><span>Requirements</span></div>
+      <div class="nav-item" data-href="prioritization.html"><span class="ni-icon">⚖️</span><span>MoSCoW Prioritization</span></div>
+      <div class="sidebar-section">Analysis</div>
+      <div class="nav-item" data-href="sql-validation.html"><span class="ni-icon">🧪</span><span>SQL Validation</span></div>
+      <div class="nav-item" data-href="agile.html"><span class="ni-icon">🏃</span><span>Agile &amp; Scrum</span></div>
+      <div class="nav-item" data-href="user-stories.html"><span class="ni-icon">📝</span><span>User Stories</span></div>
+      <div class="sidebar-section">Management</div>
+      <div class="nav-item" data-href="change-management.html"><span class="ni-icon">⚠️</span><span>Change Management</span></div>
+      <div class="nav-item" data-href="reports.html"><span class="ni-icon">📑</span><span>Reports</span></div>
+      <div class="nav-item" data-href="documentation.html"><span class="ni-icon">📁</span><span>Documentation</span></div>
+    </nav>
+    <div class="sidebar-footer">© 2026 TBA StakeholderMS</div>
+  </aside>
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title">Project Lifecycle</div>
+        <div class="topbar-divider"></div>
+        <nav class="topbar-breadcrumb"><a href="index.html">Home</a><span>/</span><a href="dashboard.html">Dashboard</a><span>/</span><span>Lifecycle</span></nav>
+      </div>
+      <div class="topbar-actions"><div class="avatar-btn">BA</div></div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div class="ph-left">
+          <div class="ph-badge">🔄 Lifecycle</div>
+          <h1>Stakeholder Management Lifecycle</h1>
+          <p>Track stakeholder involvement across each stage of the project lifecycle.</p>
+        </div>
+      </div>
+
+      <!-- PHASE FLOW -->
+      <div class="lifecycle-flow fd">
+        <div class="lf-stage active-phase">
+          <div class="lf-arrow"></div><div class="lf-arrow-inner"></div>
+          <div class="lf-num">Phase 01</div>
+          <div class="lf-icon">🚀</div>
+          <div class="lf-name">Initiation</div>
+          <div class="lf-desc">Identify stakeholders, define project charter, establish vision</div>
+        </div>
+        <div class="lf-stage">
+          <div class="lf-arrow"></div><div class="lf-arrow-inner"></div>
+          <div class="lf-num">Phase 02</div>
+          <div class="lf-icon">📋</div>
+          <div class="lf-name">Planning</div>
+          <div class="lf-desc">Stakeholder register, communication plan, requirements baseline</div>
+        </div>
+        <div class="lf-stage">
+          <div class="lf-arrow"></div><div class="lf-arrow-inner"></div>
+          <div class="lf-num">Phase 03</div>
+          <div class="lf-icon">⚙️</div>
+          <div class="lf-name">Execution</div>
+          <div class="lf-desc">Implement plans, engage stakeholders, manage expectations</div>
+        </div>
+        <div class="lf-stage">
+          <div class="lf-arrow"></div><div class="lf-arrow-inner"></div>
+          <div class="lf-num">Phase 04</div>
+          <div class="lf-icon">📊</div>
+          <div class="lf-name">Monitoring</div>
+          <div class="lf-desc">Track progress, manage changes, measure stakeholder satisfaction</div>
+        </div>
+        <div class="lf-stage">
+          <div class="lf-num">Phase 05</div>
+          <div class="lf-icon">✅</div>
+          <div class="lf-name">Closure</div>
+          <div class="lf-desc">Obtain sign-off, lessons learned, transition deliverables</div>
+        </div>
+      </div>
+
+      <!-- PHASE DETAIL CARDS -->
+      <div class="section-hd" style="margin-bottom:6px;"><div class="section-title"><div class="section-icon">📂</div>Phase-by-Phase Detail</div></div>
+      <p class="section-sub">TBA responsibilities and stakeholder actions per phase</p>
+      <div class="grid-2">
+        <div class="card fd">
+          <div class="card-title">🚀 Initiation Phase</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px;">
+            <div>
+              <div style="font-size:10.5px;color:var(--blue-lt);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;">TBA Activities</div>
+              <div style="font-size:12.5px;color:var(--t2);display:flex;flex-direction:column;gap:5px;">
+                <div>• Identify all project stakeholders</div>
+                <div>• Conduct stakeholder analysis</div>
+                <div>• Create Power-Interest Matrix</div>
+                <div>• Draft Project Charter</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:10.5px;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;">Stakeholder Actions</div>
+              <div style="font-size:12.5px;color:var(--t2);display:flex;flex-direction:column;gap:5px;">
+                <div>• Provide business objectives</div>
+                <div>• Approve project charter</div>
+                <div>• Define success criteria</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card fd">
+          <div class="card-title">📋 Planning Phase</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px;">
+            <div>
+              <div style="font-size:10.5px;color:var(--blue-lt);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;">TBA Activities</div>
+              <div style="font-size:12.5px;color:var(--t2);display:flex;flex-direction:column;gap:5px;">
+                <div>• Elicit and document requirements</div>
+                <div>• Create BRD, FRD, and RTM</div>
+                <div>• Develop communication plan</div>
+                <div>• Risk and dependency analysis</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:10.5px;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;">Stakeholder Actions</div>
+              <div style="font-size:12.5px;color:var(--t2);display:flex;flex-direction:column;gap:5px;">
+                <div>• Review and sign-off requirements</div>
+                <div>• Provide SME input</div>
+                <div>• Approve project plan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card fd">
+          <div class="card-title">⚙️ Execution Phase</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px;">
+            <div>
+              <div style="font-size:10.5px;color:var(--blue-lt);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;">TBA Activities</div>
+              <div style="font-size:12.5px;color:var(--t2);display:flex;flex-direction:column;gap:5px;">
+                <div>• Facilitate sprint ceremonies</div>
+                <div>• Manage change requests</div>
+                <div>• Clarify requirements with dev team</div>
+                <div>• Prepare UAT test cases</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:10.5px;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;">Stakeholder Actions</div>
+              <div style="font-size:12.5px;color:var(--t2);display:flex;flex-direction:column;gap:5px;">
+                <div>• Participate in sprint reviews</div>
+                <div>• Conduct UAT</div>
+                <div>• Raise change requests</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card fd">
+          <div class="card-title">✅ Closure Phase</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px;">
+            <div>
+              <div style="font-size:10.5px;color:var(--blue-lt);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;">TBA Activities</div>
+              <div style="font-size:12.5px;color:var(--t2);display:flex;flex-direction:column;gap:5px;">
+                <div>• Obtain formal sign-off</div>
+                <div>• Document lessons learned</div>
+                <div>• Archive all project documents</div>
+                <div>• Conduct retrospectives</div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:10.5px;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;">Stakeholder Actions</div>
+              <div style="font-size:12.5px;color:var(--t2);display:flex;flex-direction:column;gap:5px;">
+                <div>• Final approval and sign-off</div>
+                <div>• Evaluate project delivery</div>
+                <div>• Provide post-project feedback</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

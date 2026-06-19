@@ -1,0 +1,195 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Dashboard – TBA StakeholderMS</title>
+<link rel="stylesheet" href="styles/main.css"/>
+</head>
+<body>
+<button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+<div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150;backdrop-filter:blur(2px);"></div>
+<div class="app-layout">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">📊</div>
+      <div class="logo-text-group">
+        <div class="logo-name">TBA · StakeholderMS</div>
+        <div class="logo-sub">Business Analyst Suite</div>
+      </div>
+    </div>
+    <nav>
+      <div class="sidebar-section">Overview</div>
+      <div class="nav-item" data-href="index.html"><span class="ni-icon">🏠</span><span>Home</span></div>
+      <div class="nav-item" data-href="dashboard.html"><span class="ni-icon">📊</span><span>Dashboard</span></div>
+      <div class="sidebar-section">Stakeholders</div>
+      <div class="nav-item" data-href="stakeholders.html"><span class="ni-icon">👥</span><span>Stakeholder Management</span></div>
+      <div class="nav-item" data-href="matrix.html"><span class="ni-icon">📈</span><span>Power-Interest Matrix</span></div>
+      <div class="sidebar-section">Project</div>
+      <div class="nav-item" data-href="lifecycle.html"><span class="ni-icon">🔄</span><span>Project Lifecycle</span></div>
+      <div class="nav-item" data-href="requirements.html"><span class="ni-icon">📋</span><span>Requirements</span></div>
+      <div class="nav-item" data-href="prioritization.html"><span class="ni-icon">⚖️</span><span>MoSCoW Prioritization</span></div>
+      <div class="sidebar-section">Analysis</div>
+      <div class="nav-item" data-href="sql-validation.html"><span class="ni-icon">🧪</span><span>SQL Validation</span></div>
+      <div class="nav-item" data-href="agile.html"><span class="ni-icon">🏃</span><span>Agile &amp; Scrum</span></div>
+      <div class="nav-item" data-href="user-stories.html"><span class="ni-icon">📝</span><span>User Stories</span></div>
+      <div class="sidebar-section">Management</div>
+      <div class="nav-item" data-href="change-management.html"><span class="ni-icon">⚠️</span><span>Change Management</span></div>
+      <div class="nav-item" data-href="reports.html"><span class="ni-icon">📑</span><span>Reports</span></div>
+      <div class="nav-item" data-href="documentation.html"><span class="ni-icon">📁</span><span>Documentation</span></div>
+    </nav>
+    <div class="sidebar-footer">© 2026 TBA StakeholderMS</div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title">Dashboard</div>
+        <div class="topbar-divider"></div>
+        <nav class="topbar-breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Dashboard</span>
+        </nav>
+      </div>
+      <div class="topbar-actions">
+        <span class="topbar-btn">📅 <span id="topbar-date"></span></span>
+        <div class="avatar-btn" title="Business Analyst">BA</div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="page-header">
+        <div class="ph-left">
+          <div class="ph-badge">📊 Overview</div>
+          <h1>Stakeholder Management Dashboard</h1>
+          <p>Monitor stakeholder engagement, track project progress, and manage communication effectively.</p>
+        </div>
+        <a href="stakeholders.html" class="btn btn-primary btn-sm">+ Add Stakeholder</a>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats-grid">
+        <div class="stat-card fd">
+          <div class="s-row">
+            <div class="s-icon">👥</div>
+            <span class="s-trend">↑ Active</span>
+          </div>
+          <div class="s-value" id="stat-total">0</div>
+          <div class="s-label">Total Stakeholders</div>
+        </div>
+        <div class="stat-card fd">
+          <div class="s-row">
+            <div class="s-icon">🔴</div>
+            <span class="s-trend" style="color:var(--red);">Priority</span>
+          </div>
+          <div class="s-value" id="stat-high">0</div>
+          <div class="s-label">High Priority Stakeholders</div>
+        </div>
+        <div class="stat-card fd">
+          <div class="s-row">
+            <div class="s-icon">📋</div>
+            <span class="s-trend">Logged</span>
+          </div>
+          <div class="s-value" id="stat-reqs">0</div>
+          <div class="s-label">Active Requirements</div>
+        </div>
+        <div class="stat-card fd">
+          <div class="s-row">
+            <div class="s-icon">⚠️</div>
+            <span class="s-trend" style="color:var(--yellow);">Pending</span>
+          </div>
+          <div class="s-value" id="stat-changes">0</div>
+          <div class="s-label">Pending Issues</div>
+        </div>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="section-hd" style="margin-bottom:6px;">
+        <div class="section-title"><div class="section-icon">⚡</div>Quick Actions</div>
+      </div>
+      <p class="section-sub">Jump directly to key workflows</p>
+      <div class="grid-4" style="margin-bottom:28px;">
+        <a href="stakeholders.html" class="card fd" style="text-decoration:none;text-align:center;">
+          <div class="card-icon-lg">👥</div>
+          <div class="card-title" style="justify-content:center;">Add Stakeholder</div>
+          <div class="card-desc" style="margin-bottom:0;">Register a new project stakeholder</div>
+        </a>
+        <a href="requirements.html" class="card fd" style="text-decoration:none;text-align:center;">
+          <div class="card-icon-lg">📋</div>
+          <div class="card-title" style="justify-content:center;">Add Requirement</div>
+          <div class="card-desc" style="margin-bottom:0;">Log a new project requirement</div>
+        </a>
+        <a href="change-management.html" class="card fd" style="text-decoration:none;text-align:center;">
+          <div class="card-icon-lg">⚠️</div>
+          <div class="card-title" style="justify-content:center;">Raise Change Request</div>
+          <div class="card-desc" style="margin-bottom:0;">Submit a change request</div>
+        </a>
+        <a href="reports.html" class="card fd" style="text-decoration:none;text-align:center;">
+          <div class="card-icon-lg">📑</div>
+          <div class="card-title" style="justify-content:center;">View Reports</div>
+          <div class="card-desc" style="margin-bottom:0;">Generate project insights</div>
+        </a>
+      </div>
+
+      <!-- ALL MODULES -->
+      <div class="section-hd" style="margin-bottom:6px;">
+        <div class="section-title"><div class="section-icon">🗂️</div>All Modules</div>
+      </div>
+      <p class="section-sub">Complete feature set of the TBA system</p>
+      <div class="grid-3">
+        <a href="matrix.html" class="card fd" style="text-decoration:none;">
+          <div class="card-title">📈 Power-Interest Matrix</div>
+          <div class="card-desc">Classify stakeholders by power and interest for targeted engagement.</div>
+          <span class="badge b-cyan">Analysis</span>
+        </a>
+        <a href="lifecycle.html" class="card fd" style="text-decoration:none;">
+          <div class="card-title">🔄 Project Lifecycle</div>
+          <div class="card-desc">Track TBA involvement from Initiation through to formal Closure.</div>
+          <span class="badge b-blue">Lifecycle</span>
+        </a>
+        <a href="prioritization.html" class="card fd" style="text-decoration:none;">
+          <div class="card-title">⚖️ MoSCoW Prioritization</div>
+          <div class="card-desc">Prioritize requirements using the Must-Should-Could-Won't framework.</div>
+          <span class="badge b-yellow">Planning</span>
+        </a>
+        <a href="sql-validation.html" class="card fd" style="text-decoration:none;">
+          <div class="card-title">🧪 SQL Data Validation</div>
+          <div class="card-desc">Validate business rules and data quality with SQL query templates.</div>
+          <span class="badge b-purple">Data</span>
+        </a>
+        <a href="agile.html" class="card fd" style="text-decoration:none;">
+          <div class="card-title">🏃 Agile &amp; Scrum</div>
+          <div class="card-desc">Manage sprint planning, stand-ups, reviews and backlog refinements.</div>
+          <span class="badge b-green">Agile</span>
+        </a>
+        <a href="user-stories.html" class="card fd" style="text-decoration:none;">
+          <div class="card-title">📝 User Stories</div>
+          <div class="card-desc">Write requirements in As a / I want / So that format with Given/When/Then.</div>
+          <span class="badge b-cyan">Agile</span>
+        </a>
+        <a href="change-management.html" class="card fd" style="text-decoration:none;">
+          <div class="card-title">⚠️ Change Management</div>
+          <div class="card-desc">Track change requests from submission through approval to implementation.</div>
+          <span class="badge b-orange">Control</span>
+        </a>
+        <a href="reports.html" class="card fd" style="text-decoration:none;">
+          <div class="card-title">📑 Reports &amp; Insights</div>
+          <div class="card-desc">Generate stakeholder, requirement, and data quality reports.</div>
+          <span class="badge b-blue">Reporting</span>
+        </a>
+        <a href="documentation.html" class="card fd" style="text-decoration:none;">
+          <div class="card-title">📁 Documentation</div>
+          <div class="card-desc">Access BRD, FRD, RTM and RAID Logs in one organised hub.</div>
+          <span class="badge b-gray">Docs</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

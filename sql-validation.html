@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SQL Data Validation – TBA StakeholderMS</title>
+<link rel="stylesheet" href="styles/main.css"/>
+</head>
+<body>
+<button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+<div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150;backdrop-filter:blur(2px);"></div>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="logo-mark">📊</div><div class="logo-text-group"><div class="logo-name">TBA · StakeholderMS</div><div class="logo-sub">Business Analyst Suite</div></div></div>
+    <nav>
+      <div class="sidebar-section">Overview</div>
+      <div class="nav-item" data-href="index.html"><span class="ni-icon">🏠</span><span>Home</span></div>
+      <div class="nav-item" data-href="dashboard.html"><span class="ni-icon">📊</span><span>Dashboard</span></div>
+      <div class="sidebar-section">Stakeholders</div>
+      <div class="nav-item" data-href="stakeholders.html"><span class="ni-icon">👥</span><span>Stakeholder Management</span></div>
+      <div class="nav-item" data-href="matrix.html"><span class="ni-icon">📈</span><span>Power-Interest Matrix</span></div>
+      <div class="sidebar-section">Project</div>
+      <div class="nav-item" data-href="lifecycle.html"><span class="ni-icon">🔄</span><span>Project Lifecycle</span></div>
+      <div class="nav-item" data-href="requirements.html"><span class="ni-icon">📋</span><span>Requirements</span></div>
+      <div class="nav-item" data-href="prioritization.html"><span class="ni-icon">⚖️</span><span>MoSCoW Prioritization</span></div>
+      <div class="sidebar-section">Analysis</div>
+      <div class="nav-item" data-href="sql-validation.html"><span class="ni-icon">🧪</span><span>SQL Validation</span></div>
+      <div class="nav-item" data-href="agile.html"><span class="ni-icon">🏃</span><span>Agile &amp; Scrum</span></div>
+      <div class="nav-item" data-href="user-stories.html"><span class="ni-icon">📝</span><span>User Stories</span></div>
+      <div class="sidebar-section">Management</div>
+      <div class="nav-item" data-href="change-management.html"><span class="ni-icon">⚠️</span><span>Change Management</span></div>
+      <div class="nav-item" data-href="reports.html"><span class="ni-icon">📑</span><span>Reports</span></div>
+      <div class="nav-item" data-href="documentation.html"><span class="ni-icon">📁</span><span>Documentation</span></div>
+    </nav>
+    <div class="sidebar-footer">© 2026 TBA StakeholderMS</div>
+  </aside>
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title">Data Validation &amp; Analysis</div>
+        <div class="topbar-divider"></div>
+        <nav class="topbar-breadcrumb"><a href="index.html">Home</a><span>/</span><a href="dashboard.html">Dashboard</a><span>/</span><span>SQL Validation</span></nav>
+      </div>
+      <div class="topbar-actions"><div class="avatar-btn">BA</div></div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div class="ph-left">
+          <div class="ph-badge">🧪 SQL Analysis</div>
+          <h1>Data Validation &amp; SQL Analysis</h1>
+          <p>Use prebuilt SQL query templates to validate business rules, data quality, and stakeholder requirements.</p>
+        </div>
+      </div>
+
+      <div class="tab-bar" data-tab-group="sql">
+        <button class="tab-btn active" data-tab="adoption">Feature Adoption</button>
+        <button class="tab-btn" data-tab="rules">Business Rules</button>
+        <button class="tab-btn" data-tab="quality">Data Quality</button>
+        <button class="tab-btn" data-tab="stakeholder">Stakeholder Analysis</button>
+      </div>
+
+      <div data-tab-group="sql">
+        <div class="tab-panel active" data-panel="adoption">
+          <div class="code-card fd">
+            <div class="code-topbar">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-label">feature_adoption_rate.sql</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy SQL</button>
+            </div>
+            <div class="code-body"><span class="cm">-- Track feature usage and adoption rate by user segment</span>
+<span class="kw">SELECT</span>
+    f.feature_name,
+    f.release_version,
+    <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> u.user_id)                                    <span class="kw">AS</span> active_users,
+    <span class="fn">ROUND</span>(<span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> u.user_id) * <span class="num">100.0</span> / t.total_users, <span class="num">2</span>)  <span class="kw">AS</span> adoption_rate,
+    <span class="fn">AVG</span>(u.sessions_count)                                        <span class="kw">AS</span> avg_sessions
+<span class="kw">FROM</span>   features f
+<span class="kw">JOIN</span>   user_feature_usage u <span class="kw">ON</span> f.feature_id = u.feature_id
+<span class="kw">CROSS JOIN</span> (<span class="kw">SELECT COUNT</span>(<span class="kw">DISTINCT</span> user_id) <span class="kw">AS</span> total_users <span class="kw">FROM</span> users) t
+<span class="kw">WHERE</span>  u.last_used_date &gt;= <span class="fn">DATEADD</span>(<span class="str">'day'</span>, -<span class="num">30</span>, <span class="fn">CURRENT_DATE</span>())
+<span class="kw">GROUP BY</span> f.feature_name, f.release_version, t.total_users
+<span class="kw">ORDER BY</span> adoption_rate <span class="kw">DESC</span>;</div>
+          </div>
+          <div class="code-card fd" style="margin-top:14px;">
+            <div class="code-topbar">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-label">monthly_trend_by_role.sql</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy SQL</button>
+            </div>
+            <div class="code-body"><span class="cm">-- Monthly feature usage trend grouped by stakeholder role</span>
+<span class="kw">SELECT</span>
+    <span class="fn">DATE_FORMAT</span>(u.usage_date, <span class="str">'%Y-%m'</span>)  <span class="kw">AS</span> month,
+    s.role                               <span class="kw">AS</span> stakeholder_role,
+    <span class="fn">COUNT</span>(*)                             <span class="kw">AS</span> total_uses
+<span class="kw">FROM</span>  user_feature_usage u
+<span class="kw">JOIN</span>  stakeholders s <span class="kw">ON</span> u.user_id = s.user_id
+<span class="kw">GROUP BY</span> month, stakeholder_role
+<span class="kw">ORDER BY</span> month <span class="kw">DESC</span>, total_uses <span class="kw">DESC</span>;</div>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="rules">
+          <div class="code-card fd">
+            <div class="code-topbar">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-label">business_rule_validation.sql</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy SQL</button>
+            </div>
+            <div class="code-body"><span class="cm">-- Validate that all orders have valid stakeholder assignments</span>
+<span class="kw">SELECT</span>
+    o.order_id,
+    o.created_date,
+    o.assigned_stakeholder_id,
+    <span class="kw">CASE</span>
+        <span class="kw">WHEN</span> s.stakeholder_id <span class="kw">IS NULL</span>    <span class="kw">THEN</span> <span class="str">'FAIL – No stakeholder assigned'</span>
+        <span class="kw">WHEN</span> s.status = <span class="str">'Inactive'</span>          <span class="kw">THEN</span> <span class="str">'WARN – Stakeholder inactive'</span>
+        <span class="kw">ELSE</span>                                   <span class="str">'PASS'</span>
+    <span class="kw">END</span> <span class="kw">AS</span> validation_status
+<span class="kw">FROM</span>      orders o
+<span class="kw">LEFT JOIN</span> stakeholders s <span class="kw">ON</span> o.assigned_stakeholder_id = s.stakeholder_id
+<span class="kw">WHERE</span>     o.created_date &gt;= <span class="fn">CURRENT_DATE</span>() - <span class="fn">INTERVAL</span> <span class="num">90</span> <span class="kw">DAY</span>
+<span class="kw">ORDER BY</span> validation_status, o.created_date <span class="kw">DESC</span>;</div>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="quality">
+          <div class="code-card fd">
+            <div class="code-topbar">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-label">data_quality_report.sql</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy SQL</button>
+            </div>
+            <div class="code-body"><span class="cm">-- Comprehensive data quality report for stakeholder records</span>
+<span class="kw">SELECT</span> <span class="str">'Missing Email'</span>     <span class="kw">AS</span> check_type, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> issues
+<span class="kw">FROM</span>  stakeholders <span class="kw">WHERE</span> email <span class="kw">IS NULL</span>
+<span class="kw">UNION ALL</span>
+<span class="kw">SELECT</span> <span class="str">'Duplicate Name'</span>, <span class="fn">COUNT</span>(*)
+<span class="kw">FROM</span>  (<span class="kw">SELECT</span> full_name <span class="kw">FROM</span> stakeholders <span class="kw">GROUP BY</span> full_name <span class="kw">HAVING COUNT</span>(*) &gt; <span class="num">1</span>) dup
+<span class="kw">UNION ALL</span>
+<span class="kw">SELECT</span> <span class="str">'Invalid Role'</span>, <span class="fn">COUNT</span>(*)
+<span class="kw">FROM</span>  stakeholders
+<span class="kw">WHERE</span> role <span class="kw">NOT IN</span> (<span class="str">'Sponsor'</span>,<span class="str">'User'</span>,<span class="str">'Developer'</span>,<span class="str">'QA'</span>,<span class="str">'Operations'</span>,<span class="str">'Regulator'</span>)
+<span class="kw">UNION ALL</span>
+<span class="kw">SELECT</span> <span class="str">'Missing Power Level'</span>, <span class="fn">COUNT</span>(*)
+<span class="kw">FROM</span>  stakeholders <span class="kw">WHERE</span> power_level <span class="kw">IS NULL</span>;</div>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="stakeholder">
+          <div class="code-card fd">
+            <div class="code-topbar">
+              <div class="code-dots"><span></span><span></span><span></span></div>
+              <span class="code-label">stakeholder_engagement_score.sql</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy SQL</button>
+            </div>
+            <div class="code-body"><span class="cm">-- Measure stakeholder engagement score per quarter</span>
+<span class="kw">SELECT</span>
+    s.full_name,
+    s.role,
+    s.power_level,
+    s.interest_level,
+    <span class="fn">COUNT</span>(m.meeting_id)       <span class="kw">AS</span> meetings_attended,
+    <span class="fn">COUNT</span>(c.change_id)        <span class="kw">AS</span> changes_raised,
+    <span class="fn">COUNT</span>(r.requirement_id)   <span class="kw">AS</span> reqs_approved,
+    (
+        <span class="fn">COUNT</span>(m.meeting_id)  * <span class="num">3</span> +
+        <span class="fn">COUNT</span>(c.change_id)   * <span class="num">2</span> +
+        <span class="fn">COUNT</span>(r.requirement_id) * <span class="num">1</span>
+    )                         <span class="kw">AS</span> engagement_score
+<span class="kw">FROM</span>      stakeholders s
+<span class="kw">LEFT JOIN</span> meeting_attendance m <span class="kw">ON</span> s.stakeholder_id = m.stakeholder_id
+<span class="kw">LEFT JOIN</span> change_requests c    <span class="kw">ON</span> s.stakeholder_id = c.raised_by
+<span class="kw">LEFT JOIN</span> requirements r       <span class="kw">ON</span> s.stakeholder_id = r.approved_by
+<span class="kw">GROUP BY</span>  s.stakeholder_id, s.full_name, s.role, s.power_level, s.interest_level
+<span class="kw">ORDER BY</span>  engagement_score <span class="kw">DESC</span>;</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+<script>
+function copyCode(btn){
+  const block=btn.closest('.code-card').querySelector('.code-body');
+  navigator.clipboard.writeText(block.innerText).then(()=>{
+    btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy SQL',2000);
+    showToast('SQL copied to clipboard!','success');
+  });
+}
+</script>
+</body>
+</html>

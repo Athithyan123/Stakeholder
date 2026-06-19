@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Reports & Insights – TBA StakeholderMS</title>
+<link rel="stylesheet" href="styles/main.css"/>
+</head>
+<body>
+<button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+<div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150;backdrop-filter:blur(2px);"></div>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="logo-mark">📊</div><div class="logo-text-group"><div class="logo-name">TBA · StakeholderMS</div><div class="logo-sub">Business Analyst Suite</div></div></div>
+    <nav>
+      <div class="sidebar-section">Overview</div>
+      <div class="nav-item" data-href="index.html"><span class="ni-icon">🏠</span><span>Home</span></div>
+      <div class="nav-item" data-href="dashboard.html"><span class="ni-icon">📊</span><span>Dashboard</span></div>
+      <div class="sidebar-section">Stakeholders</div>
+      <div class="nav-item" data-href="stakeholders.html"><span class="ni-icon">👥</span><span>Stakeholder Management</span></div>
+      <div class="nav-item" data-href="matrix.html"><span class="ni-icon">📈</span><span>Power-Interest Matrix</span></div>
+      <div class="sidebar-section">Project</div>
+      <div class="nav-item" data-href="lifecycle.html"><span class="ni-icon">🔄</span><span>Project Lifecycle</span></div>
+      <div class="nav-item" data-href="requirements.html"><span class="ni-icon">📋</span><span>Requirements</span></div>
+      <div class="nav-item" data-href="prioritization.html"><span class="ni-icon">⚖️</span><span>MoSCoW Prioritization</span></div>
+      <div class="sidebar-section">Analysis</div>
+      <div class="nav-item" data-href="sql-validation.html"><span class="ni-icon">🧪</span><span>SQL Validation</span></div>
+      <div class="nav-item" data-href="agile.html"><span class="ni-icon">🏃</span><span>Agile &amp; Scrum</span></div>
+      <div class="nav-item" data-href="user-stories.html"><span class="ni-icon">📝</span><span>User Stories</span></div>
+      <div class="sidebar-section">Management</div>
+      <div class="nav-item" data-href="change-management.html"><span class="ni-icon">⚠️</span><span>Change Management</span></div>
+      <div class="nav-item" data-href="reports.html"><span class="ni-icon">📑</span><span>Reports</span></div>
+      <div class="nav-item" data-href="documentation.html"><span class="ni-icon">📁</span><span>Documentation</span></div>
+    </nav>
+    <div class="sidebar-footer">© 2026 TBA StakeholderMS</div>
+  </aside>
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title">Reports &amp; Insights</div>
+        <div class="topbar-divider"></div>
+        <nav class="topbar-breadcrumb"><a href="index.html">Home</a><span>/</span><a href="dashboard.html">Dashboard</a><span>/</span><span>Reports</span></nav>
+      </div>
+      <div class="topbar-actions"><div class="avatar-btn">BA</div></div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div class="ph-left">
+          <div class="ph-badge">📑 Reporting</div>
+          <h1>Project Reports &amp; Insights</h1>
+          <p>Generate stakeholder activity, requirement status, and change management reports.</p>
+        </div>
+      </div>
+
+      <!-- LIVE STATS FROM DATA -->
+      <div class="stats-grid fd" style="margin-bottom:28px;">
+        <div class="stat-card">
+          <div class="s-row"><div class="s-icon">👥</div><span class="s-trend">Live</span></div>
+          <div class="s-value" id="rpt-stakeholders">0</div>
+          <div class="s-label">Total Stakeholders</div>
+        </div>
+        <div class="stat-card">
+          <div class="s-row"><div class="s-icon">📋</div><span class="s-trend">Live</span></div>
+          <div class="s-value" id="rpt-reqs">0</div>
+          <div class="s-label">Total Requirements</div>
+        </div>
+        <div class="stat-card">
+          <div class="s-row"><div class="s-icon">⚠️</div><span class="s-trend" style="color:var(--yellow);">Pending</span></div>
+          <div class="s-value" id="rpt-pending">0</div>
+          <div class="s-label">Pending CRs</div>
+        </div>
+        <div class="stat-card">
+          <div class="s-row"><div class="s-icon">✅</div><span class="s-trend" style="color:var(--green);">Done</span></div>
+          <div class="s-value" id="rpt-approved">0</div>
+          <div class="s-label">Approved CRs</div>
+        </div>
+      </div>
+
+      <!-- STAKEHOLDER REPORT -->
+      <div class="section-hd" style="margin-bottom:6px;"><div class="section-title"><div class="section-icon">👥</div>Stakeholder Summary Report</div></div>
+      <p class="section-sub">Breakdown of stakeholders by role and classification</p>
+      <div class="table-container fd" style="margin-bottom:24px;">
+        <div class="table-toolbar"><span class="table-toolbar-title">Stakeholder Register Summary</span></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>#</th><th>Name</th><th>Role</th><th>Power</th><th>Interest</th><th>Quadrant</th></tr></thead>
+            <tbody id="rpt-s-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- REQUIREMENTS REPORT -->
+      <div class="section-hd" style="margin-bottom:6px;"><div class="section-title"><div class="section-icon">📋</div>Requirements Status Report</div></div>
+      <p class="section-sub">Current status of all logged requirements</p>
+      <div class="table-container fd" style="margin-bottom:24px;">
+        <div class="table-toolbar"><span class="table-toolbar-title">Requirements RTM Summary</span></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Title</th><th>Type</th><th>Priority</th><th>Status</th></tr></thead>
+            <tbody id="rpt-r-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CHANGE REPORT -->
+      <div class="section-hd" style="margin-bottom:6px;"><div class="section-title"><div class="section-icon">⚠️</div>Change Request Report</div></div>
+      <p class="section-sub">Status of all submitted change requests</p>
+      <div class="table-container fd" style="margin-bottom:24px;">
+        <div class="table-toolbar"><span class="table-toolbar-title">Change Request Log Summary</span></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>CR ID</th><th>Title</th><th>Category</th><th>Priority</th><th>Raised By</th><th>Status</th></tr></thead>
+            <tbody id="rpt-cr-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+<script>
+const qLabel={manage:'Manage Closely',satisfy:'Keep Satisfied',inform:'Keep Informed',monitor:'Monitor'};
+const qBadge={manage:'b-cyan',satisfy:'b-green',inform:'b-yellow',monitor:'b-gray'};
+const tBadge={Business:'b-blue',Functional:'b-green','Non-Functional':'b-yellow',Technical:'b-purple'};
+const pBadge={'Must Have':'b-red','Should Have':'b-yellow','Could Have':'b-green',"Won't Have":'b-gray'};
+const sBadge={Draft:'b-gray','In Review':'b-yellow',Approved:'b-green',Implemented:'b-cyan'};
+const catB={Scope:'b-blue',Schedule:'b-yellow',Budget:'b-red',Resource:'b-purple',Technical:'b-cyan',Regulatory:'b-orange'};
+const priB={Critical:'b-red',High:'b-orange',Medium:'b-yellow',Low:'b-gray'};
+const stB={Submitted:'b-yellow',Approved:'b-green',Rejected:'b-red',Implemented:'b-cyan','On Hold':'b-gray'};
+
+function quad(p,i){if(p==='High'&&i==='High')return 'manage';if(p==='High'&&i==='Low')return 'satisfy';if(p==='Low'&&i==='High')return 'inform';return 'monitor';}
+
+function renderReports(){
+  const sh=SM.get(),rq=RQ.get(),cr=CR.get();
+  document.getElementById('rpt-stakeholders').textContent=sh.length;
+  document.getElementById('rpt-reqs').textContent=rq.length;
+  document.getElementById('rpt-pending').textContent=cr.filter(c=>c.status==='Submitted').length;
+  document.getElementById('rpt-approved').textContent=cr.filter(c=>c.status==='Approved'||c.status==='Implemented').length;
+
+  const sb=document.getElementById('rpt-s-tbody');
+  sb.innerHTML=sh.length?sh.map((s,i)=>{const q=quad(s.power,s.interest);return`<tr>
+    <td><span class="badge b-gray">${String(i+1).padStart(2,'0')}</span></td>
+    <td style="color:var(--t1);font-weight:600;">${s.name}</td>
+    <td><span class="badge b-blue">${s.role}</span></td>
+    <td><span class="badge ${s.power==='High'?'b-red':'b-gray'}">${s.power}</span></td>
+    <td><span class="badge ${s.interest==='High'?'b-cyan':'b-yellow'}">${s.interest}</span></td>
+    <td><span class="badge ${qBadge[q]}">${qLabel[q]}</span></td>
+  </tr>`}).join(''):`<tr><td colspan="6" class="table-empty"><span class="table-empty-icon">👥</span>No stakeholders yet.</td></tr>`;
+
+  const rb=document.getElementById('rpt-r-tbody');
+  rb.innerHTML=rq.length?rq.map((r,i)=>`<tr>
+    <td><span class="badge b-blue" style="font-family:var(--mono);font-size:10.5px;">REQ-${String(i+1).padStart(3,'0')}</span></td>
+    <td style="color:var(--t1);">${r.title}</td>
+    <td><span class="badge ${tBadge[r.type]||'b-blue'}">${r.type}</span></td>
+    <td><span class="badge ${pBadge[r.priority]||'b-blue'}">${r.priority}</span></td>
+    <td><span class="badge ${sBadge[r.status]||'b-cyan'}"><span class="b-dot"></span> ${r.status}</span></td>
+  </tr>`).join(''):`<tr><td colspan="5" class="table-empty"><span class="table-empty-icon">📋</span>No requirements yet.</td></tr>`;
+
+  const cb=document.getElementById('rpt-cr-tbody');
+  cb.innerHTML=cr.length?cr.map((c,i)=>`<tr>
+    <td><span class="badge b-orange" style="font-family:var(--mono);font-size:10.5px;">CR-${String(i+1).padStart(3,'0')}</span></td>
+    <td style="color:var(--t1);">${c.title}</td>
+    <td><span class="badge ${catB[c.category]||'b-blue'}">${c.category}</span></td>
+    <td><span class="badge ${priB[c.priority]||'b-yellow'}">${c.priority}</span></td>
+    <td>${c.raisedBy}</td>
+    <td><span class="badge ${stB[c.status]||'b-yellow'}"><span class="b-dot"></span> ${c.status}</span></td>
+  </tr>`).join(''):`<tr><td colspan="6" class="table-empty"><span class="table-empty-icon">⚠️</span>No change requests yet.</td></tr>`;
+}
+renderReports();
+</script>
+</body>
+</html>

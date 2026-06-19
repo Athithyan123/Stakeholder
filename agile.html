@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Agile & Scrum – TBA StakeholderMS</title>
+<link rel="stylesheet" href="styles/main.css"/>
+</head>
+<body>
+<button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+<div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150;backdrop-filter:blur(2px);"></div>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="logo-mark">📊</div><div class="logo-text-group"><div class="logo-name">TBA · StakeholderMS</div><div class="logo-sub">Business Analyst Suite</div></div></div>
+    <nav>
+      <div class="sidebar-section">Overview</div>
+      <div class="nav-item" data-href="index.html"><span class="ni-icon">🏠</span><span>Home</span></div>
+      <div class="nav-item" data-href="dashboard.html"><span class="ni-icon">📊</span><span>Dashboard</span></div>
+      <div class="sidebar-section">Stakeholders</div>
+      <div class="nav-item" data-href="stakeholders.html"><span class="ni-icon">👥</span><span>Stakeholder Management</span></div>
+      <div class="nav-item" data-href="matrix.html"><span class="ni-icon">📈</span><span>Power-Interest Matrix</span></div>
+      <div class="sidebar-section">Project</div>
+      <div class="nav-item" data-href="lifecycle.html"><span class="ni-icon">🔄</span><span>Project Lifecycle</span></div>
+      <div class="nav-item" data-href="requirements.html"><span class="ni-icon">📋</span><span>Requirements</span></div>
+      <div class="nav-item" data-href="prioritization.html"><span class="ni-icon">⚖️</span><span>MoSCoW Prioritization</span></div>
+      <div class="sidebar-section">Analysis</div>
+      <div class="nav-item" data-href="sql-validation.html"><span class="ni-icon">🧪</span><span>SQL Validation</span></div>
+      <div class="nav-item" data-href="agile.html"><span class="ni-icon">🏃</span><span>Agile &amp; Scrum</span></div>
+      <div class="nav-item" data-href="user-stories.html"><span class="ni-icon">📝</span><span>User Stories</span></div>
+      <div class="sidebar-section">Management</div>
+      <div class="nav-item" data-href="change-management.html"><span class="ni-icon">⚠️</span><span>Change Management</span></div>
+      <div class="nav-item" data-href="reports.html"><span class="ni-icon">📑</span><span>Reports</span></div>
+      <div class="nav-item" data-href="documentation.html"><span class="ni-icon">📁</span><span>Documentation</span></div>
+    </nav>
+    <div class="sidebar-footer">© 2026 TBA StakeholderMS</div>
+  </aside>
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title">Agile &amp; Scrum Management</div>
+        <div class="topbar-divider"></div>
+        <nav class="topbar-breadcrumb"><a href="index.html">Home</a><span>/</span><span>Agile &amp; Scrum</span></nav>
+      </div>
+      <div class="topbar-actions"><div class="avatar-btn">BA</div></div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div class="ph-left">
+          <div class="ph-badge">🏃 Agile</div>
+          <h1>Agile &amp; Scrum Management</h1>
+          <p>Track stakeholder involvement in Agile ceremonies and sprint activities across the delivery lifecycle.</p>
+        </div>
+        <a href="user-stories.html" class="btn btn-primary btn-sm">📝 User Stories →</a>
+      </div>
+
+      <!-- CEREMONIES -->
+      <div class="section-hd" style="margin-bottom:6px;"><div class="section-title"><div class="section-icon">🏃</div>Scrum Ceremonies</div></div>
+      <p class="section-sub">Key Agile ceremonies and TBA responsibilities in each</p>
+      <div class="grid-4" style="margin-bottom:28px;">
+        <div class="ceremony-card fd"><div class="cer-icon">📋</div><div class="cer-name">Sprint Planning</div><div class="cer-freq">Every 2 Weeks</div><div class="cer-desc">TBA presents user stories. Team estimates effort. Stakeholders approve sprint goal.</div></div>
+        <div class="ceremony-card fd"><div class="cer-icon">☀️</div><div class="cer-name">Daily Stand-up</div><div class="cer-freq">Every Day</div><div class="cer-desc">TBA monitors blockers, escalates impediments to relevant stakeholders, updates RAID log.</div></div>
+        <div class="ceremony-card fd"><div class="cer-icon">📊</div><div class="cer-name">Sprint Review</div><div class="cer-freq">End of Sprint</div><div class="cer-desc">Demo completed features to stakeholders. Collect feedback and update requirements backlog.</div></div>
+        <div class="ceremony-card fd"><div class="cer-icon">🔄</div><div class="cer-name">Retrospective</div><div class="cer-freq">End of Sprint</div><div class="cer-desc">Reflect on process. TBA captures actions for improving stakeholder communication.</div></div>
+        <div class="ceremony-card fd"><div class="cer-icon">📚</div><div class="cer-name">Backlog Refinement</div><div class="cer-freq">Mid Sprint</div><div class="cer-desc">TBA grooms user stories with PO. Stakeholders clarify priorities and acceptance criteria.</div></div>
+        <div class="ceremony-card fd"><div class="cer-icon">🎯</div><div class="cer-name">Release Planning</div><div class="cer-freq">Per Release</div><div class="cer-desc">Map requirements to releases. Stakeholders sign off on scope and delivery dates.</div></div>
+        <div class="ceremony-card fd"><div class="cer-icon">🧪</div><div class="cer-name">UAT Sessions</div><div class="cer-freq">Pre-Release</div><div class="cer-desc">Stakeholders validate features against acceptance criteria documented by TBA.</div></div>
+        <div class="ceremony-card fd"><div class="cer-icon">📑</div><div class="cer-name">Steering Meeting</div><div class="cer-freq">Monthly</div><div class="cer-desc">TBA presents project health, risks, and budget to senior stakeholders for governance.</div></div>
+      </div>
+
+      <!-- TBA RESPONSIBILITIES -->
+      <div class="section-hd" style="margin-bottom:6px;"><div class="section-title"><div class="section-icon">🎯</div>TBA Role in Agile</div></div>
+      <p class="section-sub">Responsibilities of the Technical Business Analyst within the Agile framework</p>
+      <div class="grid-2">
+        <div class="card fd">
+          <div class="card-title">📝 Documentation &amp; Requirements</div>
+          <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--t2);margin-top:8px;">
+            <div>✅ Write and refine User Stories with acceptance criteria</div>
+            <div>✅ Maintain Requirements Traceability Matrix (RTM)</div>
+            <div>✅ Document process flows and data models</div>
+            <div>✅ Keep RAID log updated throughout sprints</div>
+            <div>✅ Create BRD and FRD as per project needs</div>
+          </div>
+        </div>
+        <div class="card fd">
+          <div class="card-title">🤝 Stakeholder Liaison</div>
+          <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--t2);margin-top:8px;">
+            <div>✅ Bridge gap between business stakeholders and dev team</div>
+            <div>✅ Facilitate requirements elicitation workshops</div>
+            <div>✅ Communicate change impacts to stakeholders</div>
+            <div>✅ Manage stakeholder expectations proactively</div>
+            <div>✅ Prepare executives for sprint demos</div>
+          </div>
+        </div>
+        <div class="card fd">
+          <div class="card-title">⚙️ Technical Analysis</div>
+          <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--t2);margin-top:8px;">
+            <div>✅ Analyse AS-IS and TO-BE processes</div>
+            <div>✅ Perform gap analysis and impact assessments</div>
+            <div>✅ Validate data integrity using SQL queries</div>
+            <div>✅ Create technical specifications and data maps</div>
+            <div>✅ Support API design and integration planning</div>
+          </div>
+        </div>
+        <div class="card fd">
+          <div class="card-title">🧪 Testing &amp; Quality</div>
+          <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--t2);margin-top:8px;">
+            <div>✅ Write UAT test cases from acceptance criteria</div>
+            <div>✅ Coordinate UAT sessions with stakeholders</div>
+            <div>✅ Log and track defects with development team</div>
+            <div>✅ Obtain formal UAT sign-off from stakeholders</div>
+            <div>✅ Validate data migration and transformation scripts</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

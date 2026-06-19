@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Documentation – TBA StakeholderMS</title>
+<link rel="stylesheet" href="styles/main.css"/>
+</head>
+<body>
+<button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+<div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150;backdrop-filter:blur(2px);"></div>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="logo-mark">📊</div><div class="logo-text-group"><div class="logo-name">TBA · StakeholderMS</div><div class="logo-sub">Business Analyst Suite</div></div></div>
+    <nav>
+      <div class="sidebar-section">Overview</div>
+      <div class="nav-item" data-href="index.html"><span class="ni-icon">🏠</span><span>Home</span></div>
+      <div class="nav-item" data-href="dashboard.html"><span class="ni-icon">📊</span><span>Dashboard</span></div>
+      <div class="sidebar-section">Stakeholders</div>
+      <div class="nav-item" data-href="stakeholders.html"><span class="ni-icon">👥</span><span>Stakeholder Management</span></div>
+      <div class="nav-item" data-href="matrix.html"><span class="ni-icon">📈</span><span>Power-Interest Matrix</span></div>
+      <div class="sidebar-section">Project</div>
+      <div class="nav-item" data-href="lifecycle.html"><span class="ni-icon">🔄</span><span>Project Lifecycle</span></div>
+      <div class="nav-item" data-href="requirements.html"><span class="ni-icon">📋</span><span>Requirements</span></div>
+      <div class="nav-item" data-href="prioritization.html"><span class="ni-icon">⚖️</span><span>MoSCoW Prioritization</span></div>
+      <div class="sidebar-section">Analysis</div>
+      <div class="nav-item" data-href="sql-validation.html"><span class="ni-icon">🧪</span><span>SQL Validation</span></div>
+      <div class="nav-item" data-href="agile.html"><span class="ni-icon">🏃</span><span>Agile &amp; Scrum</span></div>
+      <div class="nav-item" data-href="user-stories.html"><span class="ni-icon">📝</span><span>User Stories</span></div>
+      <div class="sidebar-section">Management</div>
+      <div class="nav-item" data-href="change-management.html"><span class="ni-icon">⚠️</span><span>Change Management</span></div>
+      <div class="nav-item" data-href="reports.html"><span class="ni-icon">📑</span><span>Reports</span></div>
+      <div class="nav-item" data-href="documentation.html"><span class="ni-icon">📁</span><span>Documentation</span></div>
+    </nav>
+    <div class="sidebar-footer">© 2026 TBA StakeholderMS</div>
+  </aside>
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title">Project Documentation</div>
+        <div class="topbar-divider"></div>
+        <nav class="topbar-breadcrumb"><a href="index.html">Home</a><span>/</span><a href="dashboard.html">Dashboard</a><span>/</span><span>Documentation</span></nav>
+      </div>
+      <div class="topbar-actions"><div class="avatar-btn">BA</div></div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div class="ph-left">
+          <div class="ph-badge">📁 Documentation</div>
+          <h1>Project Documentation Hub</h1>
+          <p>Access all TBA project documentation including BRD, FRD, RTM, RAID Log, and process models in one place.</p>
+        </div>
+      </div>
+
+      <!-- FILTER BAR -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;" class="fd">
+        <button class="btn btn-primary btn-sm" onclick="filterDocs('all')">All Documents</button>
+        <button class="btn btn-secondary btn-sm" onclick="filterDocs('Requirements')">Requirements</button>
+        <button class="btn btn-secondary btn-sm" onclick="filterDocs('Analysis')">Analysis</button>
+        <button class="btn btn-secondary btn-sm" onclick="filterDocs('Planning')">Planning</button>
+        <button class="btn btn-secondary btn-sm" onclick="filterDocs('Testing')">Testing</button>
+        <button class="btn btn-secondary btn-sm" onclick="filterDocs('Management')">Management</button>
+      </div>
+
+      <div class="grid-3" id="doc-grid">
+        <!-- BRD -->
+        <div class="doc-card fd" data-cat="Requirements">
+          <div class="doc-icon-wrap">📄</div>
+          <div>
+            <div class="doc-name">Business Requirements Document</div>
+            <div class="doc-long">BRD</div>
+          </div>
+          <div class="doc-desc">Captures the high-level business needs, goals, objectives, and stakeholder expectations for the project.</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+            <span class="badge b-blue">Requirements</span>
+            <a href="requirements.html" class="btn btn-outline btn-xs">View Register →</a>
+          </div>
+        </div>
+        <!-- FRD -->
+        <div class="doc-card fd" data-cat="Requirements">
+          <div class="doc-icon-wrap">⚙️</div>
+          <div>
+            <div class="doc-name">Functional Requirements Doc</div>
+            <div class="doc-long">FRD</div>
+          </div>
+          <div class="doc-desc">Describes what the system must do — features, functions, user interactions, and system behaviours.</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+            <span class="badge b-green">Requirements</span>
+            <a href="requirements.html" class="btn btn-outline btn-xs">View Register →</a>
+          </div>
+        </div>
+        <!-- RTM -->
+        <div class="doc-card fd" data-cat="Requirements">
+          <div class="doc-icon-wrap">🔗</div>
+          <div>
+            <div class="doc-name">Requirements Traceability Matrix</div>
+            <div class="doc-long">RTM</div>
+          </div>
+          <div class="doc-desc">Maps requirements to design, development, and test cases ensuring full traceability through delivery.</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+            <span class="badge b-cyan">Requirements</span>
+            <a href="requirements.html" class="btn btn-outline btn-xs">View RTM →</a>
+          </div>
+        </div>
+        <!-- STAKEHOLDER REGISTER -->
+        <div class="doc-card fd" data-cat="Analysis">
+          <div class="doc-icon-wrap">👥</div>
+          <div>
+            <div class="doc-name">Stakeholder Register</div>
+            <div class="doc-long">Power-Interest Analysis</div>
+          </div>
+          <div class="doc-desc">Complete registry of all project stakeholders with power, interest, role, and engagement strategy.</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+            <span class="badge b-purple">Analysis</span>
+            <a href="stakeholders.html" class="btn btn-outline btn-xs">Open Register →</a>
+          </div>
+        </div>
+        <!-- COMMUNICATION PLAN -->
+        <div class="doc-card fd" data-cat="Planning">
+          <div class="doc-icon-wrap">📡</div>
+          <div>
+            <div class="doc-name">Communication Plan</div>
+            <div class="doc-long">Stakeholder Engagement Plan</div>
+          </div>
+          <div class="doc-desc">Defines who needs what information, when, in what format, and via which communication channel.</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+            <span class="badge b-blue">Planning</span>
+            <a href="matrix.html" class="btn btn-outline btn-xs">View Matrix →</a>
+          </div>
+        </div>
+        <!-- PROJECT CHARTER -->
+        <div class="doc-card fd" data-cat="Planning">
+          <div class="doc-icon-wrap">📜</div>
+          <div>
+            <div class="doc-name">Project Charter</div>
+            <div class="doc-long">Initiation Document</div>
+          </div>
+          <div class="doc-desc">Formally authorises the project and provides the TBA with authority to apply resources to project activities.</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+            <span class="badge b-yellow">Planning</span>
+            <a href="lifecycle.html" class="btn btn-outline btn-xs">View Lifecycle →</a>
+          </div>
+        </div>
+        <!-- UAT PLAN -->
+        <div class="doc-card fd" data-cat="Testing">
+          <div class="doc-icon-wrap">🧪</div>
+          <div>
+            <div class="doc-name">UAT Test Plan</div>
+            <div class="doc-long">User Acceptance Testing</div>
+          </div>
+          <div class="doc-desc">Outlines UAT objectives, scope, test cases, entry/exit criteria, and stakeholder sign-off procedures.</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+            <span class="badge b-orange">Testing</span>
+            <a href="user-stories.html" class="btn btn-outline btn-xs">View Stories →</a>
+          </div>
+        </div>
+        <!-- RAID LOG -->
+        <div class="doc-card fd" data-cat="Management">
+          <div class="doc-icon-wrap">⚠️</div>
+          <div>
+            <div class="doc-name">RAID Log</div>
+            <div class="doc-long">Risks · Assumptions · Issues · Dependencies</div>
+          </div>
+          <div class="doc-desc">Central log for tracking all project risks, assumptions, issues, and dependencies throughout delivery.</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+            <span class="badge b-red">Management</span>
+            <a href="change-management.html" class="btn btn-outline btn-xs">View Changes →</a>
+          </div>
+        </div>
+        <!-- MOSCOW -->
+        <div class="doc-card fd" data-cat="Analysis">
+          <div class="doc-icon-wrap">⚖️</div>
+          <div>
+            <div class="doc-name">MoSCoW Priority Matrix</div>
+            <div class="doc-long">Requirement Prioritisation</div>
+          </div>
+          <div class="doc-desc">Classifies all requirements as Must Have, Should Have, Could Have, or Won't Have to manage delivery scope.</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+            <span class="badge b-yellow">Analysis</span>
+            <a href="prioritization.html" class="btn btn-outline btn-xs">Open MoSCoW →</a>
+          </div>
+        </div>
+        <!-- AS-IS / TO-BE -->
+        <div class="doc-card fd" data-cat="Analysis">
+          <div class="doc-icon-wrap">🔄</div>
+          <div>
+            <div class="doc-name">AS-IS / TO-BE Process Maps</div>
+            <div class="doc-long">Process Modelling</div>
+          </div>
+          <div class="doc-desc">Visual documentation of current (AS-IS) and future (TO-BE) business processes to identify gaps and improvements.</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+            <span class="badge b-cyan">Analysis</span>
+            <a href="lifecycle.html" class="btn btn-outline btn-xs">View Lifecycle →</a>
+          </div>
+        </div>
+        <!-- SPRINT DOCS -->
+        <div class="doc-card fd" data-cat="Planning">
+          <div class="doc-icon-wrap">🏃</div>
+          <div>
+            <div class="doc-name">Sprint Planning Documents</div>
+            <div class="doc-long">Agile Artefacts</div>
+          </div>
+          <div class="doc-desc">Sprint goals, velocity, backlog items, and sprint review outcomes documented per sprint for audit trails.</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+            <span class="badge b-green">Planning</span>
+            <a href="agile.html" class="btn btn-outline btn-xs">Agile View →</a>
+          </div>
+        </div>
+        <!-- SQL VALIDATION DOCS -->
+        <div class="doc-card fd" data-cat="Testing">
+          <div class="doc-icon-wrap">🗃️</div>
+          <div>
+            <div class="doc-name">Data Validation Scripts</div>
+            <div class="doc-long">SQL &amp; Data Quality</div>
+          </div>
+          <div class="doc-desc">SQL query library for validating business rules, data quality standards, and stakeholder data integrity.</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;">
+            <span class="badge b-purple">Testing</span>
+            <a href="sql-validation.html" class="btn btn-outline btn-xs">Open SQL →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+<script>
+function filterDocs(cat){
+  document.querySelectorAll('#doc-grid .doc-card').forEach(card=>{
+    if(cat==='all'||card.dataset.cat===cat){card.style.display='flex';}
+    else{card.style.display='none';}
+  });
+}
+</script>
+</body>
+</html>

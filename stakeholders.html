@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Stakeholder Management – TBA StakeholderMS</title>
+<link rel="stylesheet" href="styles/main.css"/>
+</head>
+<body>
+<button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+<div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150;backdrop-filter:blur(2px);"></div>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="logo-mark">📊</div><div class="logo-text-group"><div class="logo-name">TBA · StakeholderMS</div><div class="logo-sub">Business Analyst Suite</div></div></div>
+    <nav>
+      <div class="sidebar-section">Overview</div>
+      <div class="nav-item" data-href="index.html"><span class="ni-icon">🏠</span><span>Home</span></div>
+      <div class="nav-item" data-href="dashboard.html"><span class="ni-icon">📊</span><span>Dashboard</span></div>
+      <div class="sidebar-section">Stakeholders</div>
+      <div class="nav-item" data-href="stakeholders.html"><span class="ni-icon">👥</span><span>Stakeholder Management</span></div>
+      <div class="nav-item" data-href="matrix.html"><span class="ni-icon">📈</span><span>Power-Interest Matrix</span></div>
+      <div class="sidebar-section">Project</div>
+      <div class="nav-item" data-href="lifecycle.html"><span class="ni-icon">🔄</span><span>Project Lifecycle</span></div>
+      <div class="nav-item" data-href="requirements.html"><span class="ni-icon">📋</span><span>Requirements</span></div>
+      <div class="nav-item" data-href="prioritization.html"><span class="ni-icon">⚖️</span><span>MoSCoW Prioritization</span></div>
+      <div class="sidebar-section">Analysis</div>
+      <div class="nav-item" data-href="sql-validation.html"><span class="ni-icon">🧪</span><span>SQL Validation</span></div>
+      <div class="nav-item" data-href="agile.html"><span class="ni-icon">🏃</span><span>Agile &amp; Scrum</span></div>
+      <div class="nav-item" data-href="user-stories.html"><span class="ni-icon">📝</span><span>User Stories</span></div>
+      <div class="sidebar-section">Management</div>
+      <div class="nav-item" data-href="change-management.html"><span class="ni-icon">⚠️</span><span>Change Management</span></div>
+      <div class="nav-item" data-href="reports.html"><span class="ni-icon">📑</span><span>Reports</span></div>
+      <div class="nav-item" data-href="documentation.html"><span class="ni-icon">📁</span><span>Documentation</span></div>
+    </nav>
+    <div class="sidebar-footer">© 2026 TBA StakeholderMS</div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title">Stakeholder Management</div>
+        <div class="topbar-divider"></div>
+        <nav class="topbar-breadcrumb"><a href="index.html">Home</a><span>/</span><a href="dashboard.html">Dashboard</a><span>/</span><span>Stakeholders</span></nav>
+      </div>
+      <div class="topbar-actions"><div class="avatar-btn">BA</div></div>
+    </header>
+
+    <div class="page-content">
+      <div class="page-header">
+        <div class="ph-left">
+          <div class="ph-badge">👥 Stakeholders</div>
+          <h1>Stakeholder Management</h1>
+          <p>Identify and manage all stakeholders involved in the project. Classify by role, power, and interest level.</p>
+        </div>
+        <a href="matrix.html" class="btn btn-secondary btn-sm">View Matrix →</a>
+      </div>
+
+      <!-- ADD FORM -->
+      <div class="form-section fd" style="margin-bottom:24px;">
+        <div class="form-section-header">
+          <span style="font-size:16px;">➕</span>
+          <span class="fsh-title">Register New Stakeholder</span>
+          <span class="fsh-desc">All fields with * are required</span>
+        </div>
+        <div class="form-section-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Stakeholder Name *</label>
+              <input class="form-input" id="s-name" type="text" placeholder="e.g. Priya Sharma"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Role *</label>
+              <select class="form-select" id="s-role">
+                <option value="">Select Role</option>
+                <option>Sponsor</option><option>User</option><option>Developer</option>
+                <option>QA</option><option>Operations</option><option>Regulator</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Power Level *</label>
+              <select class="form-select" id="s-power">
+                <option value="">Select</option><option>High</option><option>Low</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Interest Level *</label>
+              <select class="form-select" id="s-interest">
+                <option value="">Select</option><option>High</option><option>Low</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Department / Organisation</label>
+            <input class="form-input" id="s-dept" type="text" placeholder="e.g. Finance, IT, Operations"/>
+            <div class="form-hint">Optional — used for grouping and reporting</div>
+          </div>
+          <button class="btn btn-primary" onclick="addStakeholder()">👥 Register Stakeholder</button>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-container fd">
+        <div class="table-toolbar">
+          <div>
+            <span class="table-toolbar-title">Stakeholder Register</span>
+            <span class="table-toolbar-count" id="s-count"></span>
+          </div>
+          <a href="matrix.html" class="btn btn-ghost btn-xs">📈 View in Matrix</a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>#</th><th>Name</th><th>Role</th><th>Department</th><th>Power</th><th>Interest</th><th>Quadrant</th><th>Action</th></tr>
+            </thead>
+            <tbody id="s-tbody">
+              <tr><td colspan="8" class="table-empty"><span class="table-empty-icon">👥</span>No stakeholders registered yet. Use the form above to add one.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+<script>
+function getQuadrant(power, interest) {
+  if (power==='High'&&interest==='High') return '<span class="badge b-cyan">Manage Closely</span>';
+  if (power==='High'&&interest==='Low')  return '<span class="badge b-green">Keep Satisfied</span>';
+  if (power==='Low' &&interest==='High') return '<span class="badge b-yellow">Keep Informed</span>';
+  return '<span class="badge b-gray">Monitor</span>';
+}
+function renderTable() {
+  const data = SM.get();
+  const el = document.getElementById('s-count');
+  if (el) el.textContent = `(${data.length} records)`;
+  const tbody = document.getElementById('s-tbody');
+  if (!data.length) {
+    tbody.innerHTML='<tr><td colspan="8" class="table-empty"><span class="table-empty-icon">👥</span>No stakeholders registered yet.</td></tr>'; return;
+  }
+  tbody.innerHTML = data.map((s,i)=>`
+    <tr>
+      <td><span class="badge b-gray">${String(i+1).padStart(2,'0')}</span></td>
+      <td style="font-weight:600;color:var(--t1);">${s.name}</td>
+      <td><span class="badge b-blue">${s.role}</span></td>
+      <td>${s.dept||'—'}</td>
+      <td><span class="badge ${s.power==='High'?'b-red':'b-gray'}">${s.power}</span></td>
+      <td><span class="badge ${s.interest==='High'?'b-cyan':'b-yellow'}">${s.interest}</span></td>
+      <td>${getQuadrant(s.power,s.interest)}</td>
+      <td><button class="btn btn-danger btn-xs" onclick="removeS(${s.id})">Remove</button></td>
+    </tr>`).join('');
+}
+function addStakeholder() {
+  const name=document.getElementById('s-name').value.trim();
+  const role=document.getElementById('s-role').value;
+  const power=document.getElementById('s-power').value;
+  const interest=document.getElementById('s-interest').value;
+  const dept=document.getElementById('s-dept').value.trim();
+  if (!name||!role||!power||!interest){showToast('Please fill all required fields.','error');return;}
+  SM.add({name,role,power,interest,dept});
+  ['s-name','s-dept'].forEach(id=>document.getElementById(id).value='');
+  ['s-role','s-power','s-interest'].forEach(id=>document.getElementById(id).selectedIndex=0);
+  renderTable(); showToast(`"${name}" registered successfully!`,'success');
+}
+function removeS(id){SM.remove(id);renderTable();showToast('Stakeholder removed.','info');}
+renderTable();
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Requirements Management – TBA StakeholderMS</title>
+<link rel="stylesheet" href="styles/main.css"/>
+</head>
+<body>
+<button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+<div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150;backdrop-filter:blur(2px);"></div>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="logo-mark">📊</div><div class="logo-text-group"><div class="logo-name">TBA · StakeholderMS</div><div class="logo-sub">Business Analyst Suite</div></div></div>
+    <nav>
+      <div class="sidebar-section">Overview</div>
+      <div class="nav-item" data-href="index.html"><span class="ni-icon">🏠</span><span>Home</span></div>
+      <div class="nav-item" data-href="dashboard.html"><span class="ni-icon">📊</span><span>Dashboard</span></div>
+      <div class="sidebar-section">Stakeholders</div>
+      <div class="nav-item" data-href="stakeholders.html"><span class="ni-icon">👥</span><span>Stakeholder Management</span></div>
+      <div class="nav-item" data-href="matrix.html"><span class="ni-icon">📈</span><span>Power-Interest Matrix</span></div>
+      <div class="sidebar-section">Project</div>
+      <div class="nav-item" data-href="lifecycle.html"><span class="ni-icon">🔄</span><span>Project Lifecycle</span></div>
+      <div class="nav-item" data-href="requirements.html"><span class="ni-icon">📋</span><span>Requirements</span></div>
+      <div class="nav-item" data-href="prioritization.html"><span class="ni-icon">⚖️</span><span>MoSCoW Prioritization</span></div>
+      <div class="sidebar-section">Analysis</div>
+      <div class="nav-item" data-href="sql-validation.html"><span class="ni-icon">🧪</span><span>SQL Validation</span></div>
+      <div class="nav-item" data-href="agile.html"><span class="ni-icon">🏃</span><span>Agile &amp; Scrum</span></div>
+      <div class="nav-item" data-href="user-stories.html"><span class="ni-icon">📝</span><span>User Stories</span></div>
+      <div class="sidebar-section">Management</div>
+      <div class="nav-item" data-href="change-management.html"><span class="ni-icon">⚠️</span><span>Change Management</span></div>
+      <div class="nav-item" data-href="reports.html"><span class="ni-icon">📑</span><span>Reports</span></div>
+      <div class="nav-item" data-href="documentation.html"><span class="ni-icon">📁</span><span>Documentation</span></div>
+    </nav>
+    <div class="sidebar-footer">© 2026 TBA StakeholderMS</div>
+  </aside>
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title">Requirements Management</div>
+        <div class="topbar-divider"></div>
+        <nav class="topbar-breadcrumb"><a href="index.html">Home</a><span>/</span><a href="dashboard.html">Dashboard</a><span>/</span><span>Requirements</span></nav>
+      </div>
+      <div class="topbar-actions">
+        <a href="prioritization.html" class="topbar-btn">⚖️ View MoSCoW</a>
+        <div class="avatar-btn">BA</div>
+      </div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div class="ph-left">
+          <div class="ph-badge">📋 Requirements</div>
+          <h1>Requirement Management</h1>
+          <p>Manage and classify project requirements effectively.</p>
+        </div>
+      </div>
+
+      <!-- TYPE OVERVIEW -->
+      <div class="grid-4" style="margin-bottom:24px;">
+        <div class="card fd" style="border-top:2px solid var(--blue);">
+          <div style="font-size:20px;margin-bottom:8px;">🏢</div>
+          <div class="card-title" style="font-size:13px;">Business Requirements</div>
+          <div style="font-size:12px;color:var(--t2);">High-level goals from the business perspective.</div>
+        </div>
+        <div class="card fd" style="border-top:2px solid var(--green);">
+          <div style="font-size:20px;margin-bottom:8px;">⚙️</div>
+          <div class="card-title" style="font-size:13px;">Functional Requirements</div>
+          <div style="font-size:12px;color:var(--t2);">What the system must do — features and behaviour.</div>
+        </div>
+        <div class="card fd" style="border-top:2px solid var(--yellow);">
+          <div style="font-size:20px;margin-bottom:8px;">📐</div>
+          <div class="card-title" style="font-size:13px;">Non-Functional Requirements</div>
+          <div style="font-size:12px;color:var(--t2);">Performance, security, and usability standards.</div>
+        </div>
+        <div class="card fd" style="border-top:2px solid var(--purple);">
+          <div style="font-size:20px;margin-bottom:8px;">💻</div>
+          <div class="card-title" style="font-size:13px;">Technical Requirements</div>
+          <div style="font-size:12px;color:var(--t2);">Infrastructure, integration, and tech constraints.</div>
+        </div>
+      </div>
+
+      <!-- ADD FORM -->
+      <div class="form-section fd" style="margin-bottom:24px;">
+        <div class="form-section-header">
+          <span style="font-size:16px;">➕</span>
+          <span class="fsh-title">Log New Requirement</span>
+          <span class="fsh-desc">All fields with * are required</span>
+        </div>
+        <div class="form-section-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Requirement Title *</label>
+              <input class="form-input" id="r-title" type="text" placeholder="e.g. User Authentication Module"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Type *</label>
+              <select class="form-select" id="r-type">
+                <option value="">Select Type</option>
+                <option>Business</option><option>Functional</option>
+                <option>Non-Functional</option><option>Technical</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Priority (MoSCoW) *</label>
+              <select class="form-select" id="r-priority">
+                <option value="">Select Priority</option>
+                <option>Must Have</option><option>Should Have</option>
+                <option>Could Have</option><option>Won't Have</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select class="form-select" id="r-status">
+                <option>Draft</option><option>In Review</option>
+                <option>Approved</option><option>Implemented</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea class="form-textarea" id="r-desc" placeholder="Describe the requirement in detail..."></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="addReq()">📋 Log Requirement</button>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-container fd">
+        <div class="table-toolbar">
+          <div>
+            <span class="table-toolbar-title">Requirements Register (RTM)</span>
+            <span class="table-toolbar-count" id="r-count"></span>
+          </div>
+          <a href="prioritization.html" class="btn btn-ghost btn-xs">⚖️ MoSCoW View</a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Title</th><th>Type</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="r-tbody">
+              <tr><td colspan="6" class="table-empty"><span class="table-empty-icon">📋</span>No requirements logged yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+<script>
+const tBadge={Business:'b-blue',Functional:'b-green','Non-Functional':'b-yellow',Technical:'b-purple'};
+const pBadge={'Must Have':'b-red','Should Have':'b-yellow','Could Have':'b-green',"Won't Have":'b-gray'};
+const sBadge={Draft:'b-gray','In Review':'b-yellow',Approved:'b-green',Implemented:'b-cyan'};
+function renderReqs(){
+  const data=RQ.get();
+  const el=document.getElementById('r-count');if(el)el.textContent=`(${data.length} records)`;
+  const tbody=document.getElementById('r-tbody');
+  if(!data.length){tbody.innerHTML='<tr><td colspan="6" class="table-empty"><span class="table-empty-icon">📋</span>No requirements logged yet.</td></tr>';return;}
+  tbody.innerHTML=data.map((r,i)=>`<tr>
+    <td><span class="badge b-blue" style="font-family:var(--mono);font-size:10.5px;">REQ-${String(i+1).padStart(3,'0')}</span></td>
+    <td style="color:var(--t1);font-weight:500;max-width:280px;">${r.title}</td>
+    <td><span class="badge ${tBadge[r.type]||'b-blue'}">${r.type}</span></td>
+    <td><span class="badge ${pBadge[r.priority]||'b-cyan'}">${r.priority}</span></td>
+    <td><span class="badge ${sBadge[r.status]||'b-cyan'}"><span class="b-dot"></span> ${r.status}</span></td>
+    <td><button class="btn btn-danger btn-xs" onclick="removeReq(${r.id})">Remove</button></td>
+  </tr>`).join('');
+}
+function addReq(){
+  const title=document.getElementById('r-title').value.trim();
+  const type=document.getElementById('r-type').value;
+  const priority=document.getElementById('r-priority').value;
+  const status=document.getElementById('r-status').value;
+  const desc=document.getElementById('r-desc').value.trim();
+  if(!title||!type||!priority){showToast('Please fill all required fields.','error');return;}
+  RQ.add({title,type,priority,status,desc});
+  document.getElementById('r-title').value='';document.getElementById('r-desc').value='';
+  document.getElementById('r-type').selectedIndex=0;document.getElementById('r-priority').selectedIndex=0;
+  renderReqs();showToast(`Requirement "${title}" logged!`,'success');
+}
+function removeReq(id){RQ.remove(id);renderReqs();showToast('Requirement removed.','info');}
+renderReqs();
+</script>
+</body>
+</html>

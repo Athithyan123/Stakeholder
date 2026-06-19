@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Power-Interest Matrix – TBA StakeholderMS</title>
+<link rel="stylesheet" href="styles/main.css"/>
+</head>
+<body>
+<button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+<div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150;backdrop-filter:blur(2px);"></div>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="logo-mark">📊</div><div class="logo-text-group"><div class="logo-name">TBA · StakeholderMS</div><div class="logo-sub">Business Analyst Suite</div></div></div>
+    <nav>
+      <div class="sidebar-section">Overview</div>
+      <div class="nav-item" data-href="index.html"><span class="ni-icon">🏠</span><span>Home</span></div>
+      <div class="nav-item" data-href="dashboard.html"><span class="ni-icon">📊</span><span>Dashboard</span></div>
+      <div class="sidebar-section">Stakeholders</div>
+      <div class="nav-item" data-href="stakeholders.html"><span class="ni-icon">👥</span><span>Stakeholder Management</span></div>
+      <div class="nav-item" data-href="matrix.html"><span class="ni-icon">📈</span><span>Power-Interest Matrix</span></div>
+      <div class="sidebar-section">Project</div>
+      <div class="nav-item" data-href="lifecycle.html"><span class="ni-icon">🔄</span><span>Project Lifecycle</span></div>
+      <div class="nav-item" data-href="requirements.html"><span class="ni-icon">📋</span><span>Requirements</span></div>
+      <div class="nav-item" data-href="prioritization.html"><span class="ni-icon">⚖️</span><span>MoSCoW Prioritization</span></div>
+      <div class="sidebar-section">Analysis</div>
+      <div class="nav-item" data-href="sql-validation.html"><span class="ni-icon">🧪</span><span>SQL Validation</span></div>
+      <div class="nav-item" data-href="agile.html"><span class="ni-icon">🏃</span><span>Agile &amp; Scrum</span></div>
+      <div class="nav-item" data-href="user-stories.html"><span class="ni-icon">📝</span><span>User Stories</span></div>
+      <div class="sidebar-section">Management</div>
+      <div class="nav-item" data-href="change-management.html"><span class="ni-icon">⚠️</span><span>Change Management</span></div>
+      <div class="nav-item" data-href="reports.html"><span class="ni-icon">📑</span><span>Reports</span></div>
+      <div class="nav-item" data-href="documentation.html"><span class="ni-icon">📁</span><span>Documentation</span></div>
+    </nav>
+    <div class="sidebar-footer">© 2026 TBA StakeholderMS</div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title">Power-Interest Matrix</div>
+        <div class="topbar-divider"></div>
+        <nav class="topbar-breadcrumb"><a href="index.html">Home</a><span>/</span><a href="stakeholders.html">Stakeholders</a><span>/</span><span>Matrix</span></nav>
+      </div>
+      <div class="topbar-actions">
+        <a href="stakeholders.html" class="topbar-btn">+ Add Stakeholder</a>
+        <div class="avatar-btn">BA</div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="page-header">
+        <div class="ph-left">
+          <div class="ph-badge">📈 Analysis</div>
+          <h1>Stakeholder Analysis Grid</h1>
+          <p>Classify stakeholders based on their power and interest to define engagement strategies.</p>
+        </div>
+      </div>
+
+      <!-- AXIS LABELS ROW -->
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+        <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--t2);">⬆ Power (vertical)</span>
+        <span style="color:var(--t3);">·</span>
+        <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--t2);">➡ Interest (horizontal)</span>
+      </div>
+
+      <!-- MATRIX -->
+      <div class="matrix-grid" style="margin-bottom:32px;display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:420px;">
+        <div class="matrix-cell mc-satisfy fd">
+          <div class="mc-accent"></div>
+          <div class="mc-kw">High Power · Low Interest</div>
+          <div class="mc-name">Keep Satisfied</div>
+          <div class="mc-body">Significant authority but limited day-to-day interest. Provide high-level updates and involve only in key decisions.</div>
+          <div class="mc-chips" id="mc-satisfy"></div>
+        </div>
+        <div class="matrix-cell mc-manage fd">
+          <div class="mc-accent"></div>
+          <div class="mc-kw">High Power · High Interest</div>
+          <div class="mc-name">Manage Closely</div>
+          <div class="mc-body">Most critical stakeholders. Engage regularly, involve in decisions, and address concerns promptly. Build strong relationships.</div>
+          <div class="mc-chips" id="mc-manage"></div>
+        </div>
+        <div class="matrix-cell mc-monitor fd">
+          <div class="mc-accent"></div>
+          <div class="mc-kw">Low Power · Low Interest</div>
+          <div class="mc-name">Monitor</div>
+          <div class="mc-body">Minimal effort required. Monitor periodically, keep on general distribution lists. Avoid over-investing time.</div>
+          <div class="mc-chips" id="mc-monitor"></div>
+        </div>
+        <div class="matrix-cell mc-inform fd">
+          <div class="mc-accent"></div>
+          <div class="mc-kw">Low Power · High Interest</div>
+          <div class="mc-name">Keep Informed</div>
+          <div class="mc-body">Keen followers with limited power. Keep informed through regular updates, newsletters, or team meetings.</div>
+          <div class="mc-chips" id="mc-inform"></div>
+        </div>
+      </div>
+
+      <!-- ENGAGEMENT STRATEGIES -->
+      <div class="section-hd" style="margin-bottom:6px;"><div class="section-title"><div class="section-icon">🎯</div>Engagement Strategies</div></div>
+      <p class="section-sub">Best practice engagement approach for each quadrant</p>
+      <div class="grid-2">
+        <div class="card fd">
+          <div class="card-title">🔵 Manage Closely</div>
+          <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--t2);">
+            <div>✅ Schedule regular 1-on-1 or steering meetings</div>
+            <div>✅ Share detailed status reports and dashboards</div>
+            <div>✅ Involve in scope, risk, and change decisions</div>
+            <div>✅ Proactively address concerns and blockers</div>
+            <div>✅ Seek approval for major milestones</div>
+          </div>
+        </div>
+        <div class="card fd">
+          <div class="card-title">🟢 Keep Satisfied</div>
+          <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--t2);">
+            <div>✅ Provide executive summaries and high-level reports</div>
+            <div>✅ Involve only in major decisions affecting them</div>
+            <div>✅ Avoid overwhelming with operational details</div>
+            <div>✅ Capture their requirements early</div>
+            <div>✅ Respond swiftly to any queries</div>
+          </div>
+        </div>
+        <div class="card fd">
+          <div class="card-title">🟡 Keep Informed</div>
+          <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--t2);">
+            <div>✅ Send regular newsletters or progress updates</div>
+            <div>✅ Include in team demos and Sprint Reviews</div>
+            <div>✅ Collect feedback through surveys or meetings</div>
+            <div>✅ Acknowledge input even if not always acted upon</div>
+            <div>✅ Be transparent about project progress</div>
+          </div>
+        </div>
+        <div class="card fd">
+          <div class="card-title">⚫ Monitor</div>
+          <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--t2);">
+            <div>✅ Add to general mailing list for updates</div>
+            <div>✅ Monitor for any change in power or interest</div>
+            <div>✅ Don't invest heavy engagement effort</div>
+            <div>✅ Document for audit trails</div>
+            <div>✅ Re-classify when role changes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+<script>
+function renderMatrix() {
+  const data = SM.get();
+  const ids = { manage:'mc-manage', satisfy:'mc-satisfy', inform:'mc-inform', monitor:'mc-monitor' };
+  Object.values(ids).forEach(id=>{document.getElementById(id).innerHTML='';});
+  data.forEach(s => {
+    let quad;
+    if (s.power==='High'&&s.interest==='High') quad='manage';
+    else if (s.power==='High'&&s.interest==='Low') quad='satisfy';
+    else if (s.power==='Low'&&s.interest==='High') quad='inform';
+    else quad='monitor';
+    const chip = document.createElement('div');
+    chip.className='mc-chip';
+    chip.textContent=`${s.name} · ${s.role}`;
+    document.getElementById(ids[quad]).appendChild(chip);
+  });
+  Object.values(ids).forEach(id=>{
+    const el=document.getElementById(id);
+    if (!el.children.length) el.innerHTML='<div class="mc-chip" style="color:var(--t3);font-style:italic;">No stakeholders yet</div>';
+  });
+}
+renderMatrix();
+</script>
+</body>
+</html>

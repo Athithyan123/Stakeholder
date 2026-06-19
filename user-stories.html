@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>User Stories – TBA StakeholderMS</title>
+<link rel="stylesheet" href="styles/main.css"/>
+</head>
+<body>
+<button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+<div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150;backdrop-filter:blur(2px);"></div>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="logo-mark">📊</div><div class="logo-text-group"><div class="logo-name">TBA · StakeholderMS</div><div class="logo-sub">Business Analyst Suite</div></div></div>
+    <nav>
+      <div class="sidebar-section">Overview</div>
+      <div class="nav-item" data-href="index.html"><span class="ni-icon">🏠</span><span>Home</span></div>
+      <div class="nav-item" data-href="dashboard.html"><span class="ni-icon">📊</span><span>Dashboard</span></div>
+      <div class="sidebar-section">Stakeholders</div>
+      <div class="nav-item" data-href="stakeholders.html"><span class="ni-icon">👥</span><span>Stakeholder Management</span></div>
+      <div class="nav-item" data-href="matrix.html"><span class="ni-icon">📈</span><span>Power-Interest Matrix</span></div>
+      <div class="sidebar-section">Project</div>
+      <div class="nav-item" data-href="lifecycle.html"><span class="ni-icon">🔄</span><span>Project Lifecycle</span></div>
+      <div class="nav-item" data-href="requirements.html"><span class="ni-icon">📋</span><span>Requirements</span></div>
+      <div class="nav-item" data-href="prioritization.html"><span class="ni-icon">⚖️</span><span>MoSCoW Prioritization</span></div>
+      <div class="sidebar-section">Analysis</div>
+      <div class="nav-item" data-href="sql-validation.html"><span class="ni-icon">🧪</span><span>SQL Validation</span></div>
+      <div class="nav-item" data-href="agile.html"><span class="ni-icon">🏃</span><span>Agile &amp; Scrum</span></div>
+      <div class="nav-item" data-href="user-stories.html"><span class="ni-icon">📝</span><span>User Stories</span></div>
+      <div class="sidebar-section">Management</div>
+      <div class="nav-item" data-href="change-management.html"><span class="ni-icon">⚠️</span><span>Change Management</span></div>
+      <div class="nav-item" data-href="reports.html"><span class="ni-icon">📑</span><span>Reports</span></div>
+      <div class="nav-item" data-href="documentation.html"><span class="ni-icon">📁</span><span>Documentation</span></div>
+    </nav>
+    <div class="sidebar-footer">© 2026 TBA StakeholderMS</div>
+  </aside>
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title">User Stories</div>
+        <div class="topbar-divider"></div>
+        <nav class="topbar-breadcrumb"><a href="index.html">Home</a><span>/</span><a href="agile.html">Agile</a><span>/</span><span>User Stories</span></nav>
+      </div>
+      <div class="topbar-actions"><div class="avatar-btn">BA</div></div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div class="ph-left">
+          <div class="ph-badge">📝 Agile</div>
+          <h1>User Stories &amp; Acceptance Criteria</h1>
+          <p>Define requirements in Agile format: <strong>As a</strong> [role] <strong>I want to</strong> [goal] <strong>So that</strong> [benefit].</p>
+        </div>
+      </div>
+
+      <!-- ADD FORM -->
+      <div class="form-section fd" style="margin-bottom:24px;">
+        <div class="form-section-header">
+          <span style="font-size:16px;">➕</span>
+          <span class="fsh-title">Write New User Story</span>
+          <span class="fsh-desc">Follow the standard Agile format</span>
+        </div>
+        <div class="form-section-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">As a (Role) *</label>
+              <input class="form-input" id="us-as" type="text" placeholder="e.g. Technical Business Analyst"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Priority *</label>
+              <select class="form-select" id="us-priority">
+                <option>Must Have</option><option>Should Have</option>
+                <option>Could Have</option><option>Won't Have</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">I want to *</label>
+            <input class="form-input" id="us-want" type="text" placeholder="e.g. view a power-interest matrix of all stakeholders"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">So that *</label>
+            <input class="form-input" id="us-so" type="text" placeholder="e.g. I can plan targeted engagement strategies"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Acceptance Criteria <span style="font-weight:400;text-transform:none;color:var(--t3);">(one line per criterion: start with Given / When / Then)</span></label>
+            <textarea class="form-textarea" id="us-ac" placeholder="Given the user is on the matrix page&#10;When they have stakeholders registered&#10;Then they see each stakeholder in the correct quadrant"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="addStory()">📝 Add User Story</button>
+        </div>
+      </div>
+
+      <!-- STORY LIST -->
+      <div class="section-hd" style="margin-bottom:6px;"><div class="section-title"><div class="section-icon">📝</div>User Story Backlog</div></div>
+      <p class="section-sub">All user stories currently in the backlog — newest first</p>
+      <div id="stories-container">
+        <div class="story-card fd">
+          <div class="story-meta">US-001 &nbsp;·&nbsp; Must Have</div>
+          <div>As a <span class="story-as">Technical Business Analyst</span></div>
+          <div class="story-text">I want to add and classify stakeholders by their power and interest level</div>
+          <div class="story-so">So that I can apply the right engagement strategy for each stakeholder group</div>
+          <div class="ac-block" style="margin-top:12px;">
+            <div class="ac-title">Acceptance Criteria (Given / When / Then)</div>
+            <div class="ac-row"><span class="kw-given">Given</span><span>I am logged in as a TBA</span></div>
+            <div class="ac-row"><span class="kw-when">When</span><span>I submit a stakeholder with Name, Role, Power, and Interest filled</span></div>
+            <div class="ac-row"><span class="kw-then">Then</span><span>the stakeholder appears in the matrix under the correct quadrant</span></div>
+          </div>
+          <div style="margin-top:12px;"><span class="badge b-red">Must Have</span></div>
+        </div>
+        <div class="story-card fd">
+          <div class="story-meta">US-002 &nbsp;·&nbsp; Should Have</div>
+          <div>As a <span class="story-as">Project Manager</span></div>
+          <div class="story-text">I want to view a MoSCoW prioritized list of all requirements</div>
+          <div class="story-so">So that I can plan sprint delivery based on business priority</div>
+          <div class="ac-block" style="margin-top:12px;">
+            <div class="ac-title">Acceptance Criteria (Given / When / Then)</div>
+            <div class="ac-row"><span class="kw-given">Given</span><span>Requirements have been added to the system</span></div>
+            <div class="ac-row"><span class="kw-when">When</span><span>I visit the MoSCoW Prioritization page</span></div>
+            <div class="ac-row"><span class="kw-then">Then</span><span>Requirements display in the correct Must/Should/Could/Won't Have category</span></div>
+          </div>
+          <div style="margin-top:12px;"><span class="badge b-yellow">Should Have</span></div>
+        </div>
+        <div class="story-card fd">
+          <div class="story-meta">US-003 &nbsp;·&nbsp; Must Have</div>
+          <div>As a <span class="story-as">Senior Stakeholder</span></div>
+          <div class="story-text">I want to submit change requests and track their approval status</div>
+          <div class="story-so">So that I have full visibility on any scope changes affecting the project</div>
+          <div class="ac-block" style="margin-top:12px;">
+            <div class="ac-title">Acceptance Criteria (Given / When / Then)</div>
+            <div class="ac-row"><span class="kw-given">Given</span><span>I am a registered stakeholder with change access</span></div>
+            <div class="ac-row"><span class="kw-when">When</span><span>I submit a change request with title, impact, and justification</span></div>
+            <div class="ac-row"><span class="kw-then">Then</span><span>The request appears in the change log with status "Submitted"</span></div>
+          </div>
+          <div style="margin-top:12px;"><span class="badge b-red">Must Have</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+<script>
+let storyCount = 3;
+const priBadge={'Must Have':'b-red','Should Have':'b-yellow','Could Have':'b-green',"Won't Have":'b-gray'};
+function addStory(){
+  const as_=document.getElementById('us-as').value.trim();
+  const want=document.getElementById('us-want').value.trim();
+  const so=document.getElementById('us-so').value.trim();
+  const ac=document.getElementById('us-ac').value.trim();
+  const pri=document.getElementById('us-priority').value;
+  if(!as_||!want||!so){showToast('Please fill As a, I want, and So that fields.','error');return;}
+  storyCount++;
+  const acLines=ac.split('\n').filter(l=>l.trim()).map(line=>{
+    const l=line.trim();
+    let cls='',kw='';
+    if(l.toLowerCase().startsWith('given')){cls='kw-given';kw='Given';}
+    else if(l.toLowerCase().startsWith('when')){cls='kw-when';kw='When';}
+    else if(l.toLowerCase().startsWith('then')){cls='kw-then';kw='Then';}
+    else return `<div class="ac-row"><span>${l}</span></div>`;
+    return `<div class="ac-row"><span class="${cls}">${kw}</span><span>${l.slice(kw.length).trim()}</span></div>`;
+  }).join('');
+  const card=document.createElement('div');
+  card.className='story-card fd show';
+  card.innerHTML=`
+    <div class="story-meta">US-${String(storyCount).padStart(3,'0')} &nbsp;·&nbsp; ${pri}</div>
+    <div>As a <span class="story-as">${as_}</span></div>
+    <div class="story-text">I want to ${want}</div>
+    <div class="story-so">So that ${so}</div>
+    ${ac?`<div class="ac-block" style="margin-top:12px;"><div class="ac-title">Acceptance Criteria</div>${acLines}</div>`:''}
+    <div style="margin-top:12px;"><span class="badge ${priBadge[pri]||'b-blue'}">${pri}</span></div>`;
+  document.getElementById('stories-container').prepend(card);
+  ['us-as','us-want','us-so','us-ac'].forEach(id=>document.getElementById(id).value='');
+  showToast('User Story added!','success');
+}
+</script>
+</body>
+</html>

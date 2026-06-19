@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Change Management – TBA StakeholderMS</title>
+<link rel="stylesheet" href="styles/main.css"/>
+</head>
+<body>
+<button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+<div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150;backdrop-filter:blur(2px);"></div>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><div class="logo-mark">📊</div><div class="logo-text-group"><div class="logo-name">TBA · StakeholderMS</div><div class="logo-sub">Business Analyst Suite</div></div></div>
+    <nav>
+      <div class="sidebar-section">Overview</div>
+      <div class="nav-item" data-href="index.html"><span class="ni-icon">🏠</span><span>Home</span></div>
+      <div class="nav-item" data-href="dashboard.html"><span class="ni-icon">📊</span><span>Dashboard</span></div>
+      <div class="sidebar-section">Stakeholders</div>
+      <div class="nav-item" data-href="stakeholders.html"><span class="ni-icon">👥</span><span>Stakeholder Management</span></div>
+      <div class="nav-item" data-href="matrix.html"><span class="ni-icon">📈</span><span>Power-Interest Matrix</span></div>
+      <div class="sidebar-section">Project</div>
+      <div class="nav-item" data-href="lifecycle.html"><span class="ni-icon">🔄</span><span>Project Lifecycle</span></div>
+      <div class="nav-item" data-href="requirements.html"><span class="ni-icon">📋</span><span>Requirements</span></div>
+      <div class="nav-item" data-href="prioritization.html"><span class="ni-icon">⚖️</span><span>MoSCoW Prioritization</span></div>
+      <div class="sidebar-section">Analysis</div>
+      <div class="nav-item" data-href="sql-validation.html"><span class="ni-icon">🧪</span><span>SQL Validation</span></div>
+      <div class="nav-item" data-href="agile.html"><span class="ni-icon">🏃</span><span>Agile &amp; Scrum</span></div>
+      <div class="nav-item" data-href="user-stories.html"><span class="ni-icon">📝</span><span>User Stories</span></div>
+      <div class="sidebar-section">Management</div>
+      <div class="nav-item" data-href="change-management.html"><span class="ni-icon">⚠️</span><span>Change Management</span></div>
+      <div class="nav-item" data-href="reports.html"><span class="ni-icon">📑</span><span>Reports</span></div>
+      <div class="nav-item" data-href="documentation.html"><span class="ni-icon">📁</span><span>Documentation</span></div>
+    </nav>
+    <div class="sidebar-footer">© 2026 TBA StakeholderMS</div>
+  </aside>
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-title">Change Management</div>
+        <div class="topbar-divider"></div>
+        <nav class="topbar-breadcrumb"><a href="index.html">Home</a><span>/</span><a href="dashboard.html">Dashboard</a><span>/</span><span>Change Management</span></nav>
+      </div>
+      <div class="topbar-actions"><div class="avatar-btn">BA</div></div>
+    </header>
+    <div class="page-content">
+      <div class="page-header">
+        <div class="ph-left">
+          <div class="ph-badge">⚠️ Change Control</div>
+          <h1>Change Request Management</h1>
+          <p>Submit, track, and manage change requests throughout the project lifecycle.</p>
+        </div>
+      </div>
+
+      <!-- CHANGE FLOW -->
+      <div class="section-hd" style="margin-bottom:6px;"><div class="section-title"><div class="section-icon">🔀</div>Change Control Process</div></div>
+      <p class="section-sub">Standard five-step change management workflow for all project changes</p>
+      <div class="change-flow fd" style="margin-bottom:28px;">
+        <div class="cf-node"><div class="cf-num">Step 1</div><div class="cf-icon">📝</div><div class="cf-label">Submit</div><div class="cf-sub">Raise CR</div></div>
+        <div class="cf-connector"><div class="cf-connector-arrow">→</div></div>
+        <div class="cf-node"><div class="cf-num">Step 2</div><div class="cf-icon">🔍</div><div class="cf-label">Analyse</div><div class="cf-sub">Impact &amp; Cost</div></div>
+        <div class="cf-connector"><div class="cf-connector-arrow">→</div></div>
+        <div class="cf-node"><div class="cf-num">Step 3</div><div class="cf-icon">🗳️</div><div class="cf-label">Review</div><div class="cf-sub">CCB Decision</div></div>
+        <div class="cf-connector"><div class="cf-connector-arrow">→</div></div>
+        <div class="cf-node"><div class="cf-num">Step 4</div><div class="cf-icon">✅</div><div class="cf-label">Approve</div><div class="cf-sub">Stakeholder</div></div>
+        <div class="cf-connector"><div class="cf-connector-arrow">→</div></div>
+        <div class="cf-node"><div class="cf-num">Step 5</div><div class="cf-icon">⚙️</div><div class="cf-label">Implement</div><div class="cf-sub">&amp; Close</div></div>
+      </div>
+
+      <!-- SUBMIT FORM -->
+      <div class="form-section fd" style="margin-bottom:24px;">
+        <div class="form-section-header">
+          <span style="font-size:16px;">⚠️</span>
+          <span class="fsh-title">Submit Change Request</span>
+          <span class="fsh-desc">All fields with * are required</span>
+        </div>
+        <div class="form-section-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Change Title *</label>
+              <input class="form-input" id="cr-title" type="text" placeholder="e.g. Add two-factor authentication"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Category *</label>
+              <select class="form-select" id="cr-category">
+                <option value="">Select Category</option>
+                <option>Scope</option><option>Schedule</option><option>Budget</option>
+                <option>Resource</option><option>Technical</option><option>Regulatory</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Priority *</label>
+              <select class="form-select" id="cr-priority">
+                <option value="">Select Priority</option>
+                <option>Critical</option><option>High</option><option>Medium</option><option>Low</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Raised By *</label>
+              <input class="form-input" id="cr-by" type="text" placeholder="e.g. Priya Sharma – Sponsor"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Business Justification *</label>
+            <textarea class="form-textarea" id="cr-justification" placeholder="Why is this change needed? What problem does it solve?"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Impact Analysis</label>
+            <textarea class="form-textarea" id="cr-impact" placeholder="Describe the impact on scope, timeline, budget, and resources..." style="height:70px;"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="addCR()">⚠️ Submit Change Request</button>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-container fd">
+        <div class="table-toolbar">
+          <div>
+            <span class="table-toolbar-title">Change Request Log</span>
+            <span class="table-toolbar-count" id="cr-count"></span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>CR ID</th><th>Title</th><th>Category</th><th>Priority</th><th>Raised By</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="cr-tbody">
+              <tr><td colspan="8" class="table-empty"><span class="table-empty-icon">⚠️</span>No change requests submitted yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-container"></div>
+<script src="js/app.js"></script>
+<script>
+const catBadge={Scope:'b-blue',Schedule:'b-yellow',Budget:'b-red',Resource:'b-purple',Technical:'b-cyan',Regulatory:'b-orange'};
+const priColor={Critical:'b-red',High:'b-orange',Medium:'b-yellow',Low:'b-gray'};
+const stBadge={Submitted:'b-yellow',Approved:'b-green',Rejected:'b-red',Implemented:'b-cyan','On Hold':'b-gray'};
+function renderCR(){
+  const data=CR.get();
+  const el=document.getElementById('cr-count');if(el)el.textContent=`(${data.length} records)`;
+  const tbody=document.getElementById('cr-tbody');
+  if(!data.length){tbody.innerHTML='<tr><td colspan="8" class="table-empty"><span class="table-empty-icon">⚠️</span>No change requests submitted yet.</td></tr>';return;}
+  tbody.innerHTML=data.map((c,i)=>`<tr>
+    <td><span class="badge b-orange" style="font-family:var(--mono);font-size:10.5px;">CR-${String(i+1).padStart(3,'0')}</span></td>
+    <td style="color:var(--t1);font-weight:500;">${c.title}</td>
+    <td><span class="badge ${catBadge[c.category]||'b-blue'}">${c.category}</span></td>
+    <td><span class="badge ${priColor[c.priority]||'b-yellow'}">${c.priority}</span></td>
+    <td>${c.raisedBy}</td>
+    <td style="font-size:12px;color:var(--t2);">${c.date}</td>
+    <td>
+      <select class="form-select" style="width:130px;padding:5px 8px;font-size:11.5px;" onchange="updateStatus(${c.id},this.value)">
+        ${['Submitted','Approved','Rejected','Implemented','On Hold'].map(s=>`<option ${s===c.status?'selected':''}>${s}</option>`).join('')}
+      </select>
+    </td>
+    <td><button class="btn btn-danger btn-xs" onclick="removeCR(${c.id})">Remove</button></td>
+  </tr>`).join('');
+}
+function addCR(){
+  const title=document.getElementById('cr-title').value.trim();
+  const category=document.getElementById('cr-category').value;
+  const priority=document.getElementById('cr-priority').value;
+  const raisedBy=document.getElementById('cr-by').value.trim();
+  const justification=document.getElementById('cr-justification').value.trim();
+  const impact=document.getElementById('cr-impact').value.trim();
+  if(!title||!category||!priority||!raisedBy||!justification){showToast('Please fill all required fields.','error');return;}
+  CR.add({title,category,priority,raisedBy,justification,impact});
+  ['cr-title','cr-by','cr-justification','cr-impact'].forEach(id=>document.getElementById(id).value='');
+  ['cr-category','cr-priority'].forEach(id=>document.getElementById(id).selectedIndex=0);
+  renderCR();showToast(`Change Request "${title}" submitted!`,'success');
+}
+function updateStatus(id,status){CR.update(id,{status});renderCR();showToast('Status updated.','success');}
+function removeCR(id){CR.remove(id);renderCR();showToast('Change request removed.','info');}
+renderCR();
+</script>
+</body>
+</html>
